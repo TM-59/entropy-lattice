@@ -41,7 +41,7 @@ flowchart TD
 | `test_running_totals_match_a_recount` | $H$ and $M$ kept by the sweep against a fresh count | exact |
 | `test_energy_matches_onsager` | 32 × 32, $T = 1.8, 3.0$: sampled $e$ against Onsager's $e(T)$ | 1 % |
 | `test_magnetisation_matches_yang` | 32 × 32, $T = 1.8, 2.0, 2.1$: sampled $\langle\lvert M\rvert\rangle/N$ against Yang's $m(T)$ | 2 % |
-| `test_binder_crossing_is_near_tc` | crossing of $U(T)$ for $L = 8$ and $16$ against $T_c$ | 2 % |
+| `test_binder_crossing_is_near_tc` | crossing of $U(T)$ for $L = 8$ and $L = 16$ against $T_c$ | 2 % |
 | `test_specific_heat_peaks_near_tc` | 32 × 32: fitted peak temperature of $c(T)$ against $T_c$ | 2 % |
 
 ## Public functions that state no law
