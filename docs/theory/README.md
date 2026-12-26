@@ -52,3 +52,4 @@ These are plumbing; they appear here so that the check can tell "not a law" from
 |---|---|
 | `src/ising.c#ising_free` | releases the spin array |
 | `src/ising.c#ising_uniform` | the SplitMix64 random number generator, uniform on $[0, 1)$ |
+| `src/svg.c#svg_plot` | writes the line and point charts of this handbook (`make theory-figs`) |

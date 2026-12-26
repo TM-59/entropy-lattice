@@ -6,8 +6,8 @@ PYTHON  ?= python3
 MODEL   := src/ising.c
 HEADERS := src/ising.h
 
-.PHONY: all test check clean
-all: test_ising
+.PHONY: all test check clean theory-figs
+all: test_ising theory_figs
 
 test_ising: $(MODEL) tests/test_ising.c $(HEADERS) tests/check.h
 	$(CC) $(CFLAGS) -o $@ $(MODEL) tests/test_ising.c $(LDLIBS)
@@ -19,5 +19,13 @@ test: test_ising
 # Build, tests and the theory handbook check.
 check: all test
 
+# Regenerates the figures of docs/theory and docs/theory/figures/values.md.
+theory_figs: $(MODEL) src/svg.c tests/theory_figs.c $(HEADERS) src/svg.h
+	$(CC) $(CFLAGS) -o $@ $(MODEL) src/svg.c tests/theory_figs.c $(LDLIBS)
+
+theory-figs: theory_figs
+	mkdir -p docs/theory/figures
+	./theory_figs docs/theory/figures
+
 clean:
-	rm -f test_ising
+	rm -f test_ising theory_figs
