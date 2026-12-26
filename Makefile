@@ -6,7 +6,7 @@ PYTHON  ?= python3
 MODEL   := src/ising.c
 HEADERS := src/ising.h
 
-.PHONY: all test check clean theory-figs
+.PHONY: all test check clean theory-figs theory-check
 all: test_ising theory_figs
 
 test_ising: $(MODEL) tests/test_ising.c $(HEADERS) tests/check.h
@@ -16,8 +16,13 @@ test_ising: $(MODEL) tests/test_ising.c $(HEADERS) tests/check.h
 test: test_ising
 	./test_ising
 
+# Fails when a statement has no figure, a figure or link is broken, a function or test named in
+# docs/theory is gone, or a public function is undocumented.
+theory-check:
+	$(PYTHON) scripts/theory_check.py
+
 # Build, tests and the theory handbook check.
-check: all test
+check: all test theory-check
 
 # Regenerates the figures of docs/theory and docs/theory/figures/values.md.
 theory_figs: $(MODEL) src/svg.c tests/theory_figs.c $(HEADERS) src/svg.h
