@@ -16,7 +16,7 @@ of the heat $Q_h = T_h \ln(V_2/V_1)$ into work, whatever $\gamma$ and $V_2/V_1$,
 
 ![The cycle in the p, V plane](figures/carnot-cycle.svg)
 
-*Figure: the simulated cycle for $T_h = 500$, $T_c = 300$, $\gamma = 5/3$ and $V_2/V_1 = 2$, infinitely slow (dark) and at the finite rate $x = 0.1$ of S10 (light). The area inside is the work.*
+*Figure: the simulated cycle for $T_h = 500$, $T_c = 300$, $\gamma = 5/3$ and $V_2/V_1 = 2$, infinitely slow (blue) and at the finite rate $x = 0.1$ of S10 (orange). The area inside is the work.*
 
 **Assumptions and where they break.** The gas is ideal, there is no friction and the gas is at the temperature of the bath during contact. The last point needs an infinitely slow engine, which delivers no power (S10).
 

@@ -155,3 +155,16 @@ Ising: Tc = 2 / ln(1 + sqrt 2) = 2.269185.
 | discs pressure | eta = 0.1568 | pA / NT = 1.3913 (1 + 2 eta = 1.3136, Henderson 1.4107) |
 | discs pressure | eta = 0.2105 | pA / NT = 1.5807 (1 + 2 eta = 1.4210, Henderson 1.6132) |
 | discs pressure | eta = 0.2647 | pA / NT = 1.8077 (1 + 2 eta = 1.5294, Henderson 1.8659) |
+| carnot cycle | x = 0.0 | Qh 346.573590, Qc -207.944154, W 138.629436, efficiency 0.400000000 (theory 0.400000000, Carnot 0.400000000), Qh / Th + Qc / Tc = -2.676e-14 |
+| carnot cycle | x = 0.1 | Qh 315.066900, Qc -231.049060, W 84.017840, efficiency 0.266666667 (theory 0.266666667, Carnot 0.400000000), Qh / Th + Qc / Tc = -1.400e-01 |
+| carnot rate | x = 0.001 | efficiency 0.398798799 (theory 0.398798799) |
+| carnot rate | x = 0.010 | efficiency 0.387878788 (theory 0.387878788) |
+| carnot rate | x = 0.025 | efficiency 0.369230769 (theory 0.369230769) |
+| carnot rate | x = 0.050 | efficiency 0.336842105 (theory 0.336842105) |
+| carnot rate | x = 0.075 | efficiency 0.302702703 (theory 0.302702703) |
+| carnot rate | x = 0.100 | efficiency 0.266666667 (theory 0.266666667) |
+| carnot rate | x = 0.125 | efficiency 0.228571429 (theory 0.228571429) |
+| carnot rate | x = 0.150 | efficiency 0.188235294 (theory 0.188235294) |
+| carnot rate | x = 0.175 | efficiency 0.145454545 (theory 0.145454545) |
+| carnot rate | x = 0.200 | efficiency 0.100000000 (theory 0.100000000) |
+| carnot rate | x = 0.225 | efficiency 0.051612903 (theory 0.051612903) |

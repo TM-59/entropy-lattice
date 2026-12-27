@@ -39,6 +39,19 @@ The specific-heat peak of a finite lattice sits above $T_c$ by an amount that sh
 | Pressure on the walls, $pA/NT$ | 1.0203 | $1 + 2\eta = 1.02$ | 0.03 % | 3 % |
 | Change of the energy over 40 000 collisions | $2.8 \times 10^{-16}$ | constant | — | $1 \times 10^{-10}$ |
 
+### Carnot cycle
+
+An ideal-gas engine between two baths whose heat and work are integrated along the four strokes, infinitely slow or at a finite rate ([src/carnot.c](src/carnot.c), theory in [docs/theory/03-carnot.md](docs/theory/03-carnot.md)).
+
+![Efficiency of the simulated engine against its rate, with Carnot's limit](docs/theory/figures/carnot-rate.svg)
+
+| Efficiency for $T_h = 500$, $T_c = 300$ | Measured | Theory | Relative difference | Tolerance |
+|---|---|---|---|---|
+| Infinitely slow, $1 - T_c/T_h$ | 0.400000000 | 0.400000000 | $5.6 \times 10^{-14}$ | $1 \times 10^{-8}$ |
+| Finite rate $x = 0.01$, $1 - (T_c/T_h)(1 + x)/(1 - x)$ | 0.387878788 | 0.387878788 | $5.3 \times 10^{-13}$ | $1 \times 10^{-8}$ |
+| Finite rate $x = 0.1$ | 0.266666667 | 0.266666667 | $6.7 \times 10^{-13}$ | $1 \times 10^{-8}$ |
+| Loss divided by $x$ at $x = 0.001$, against $2T_c/T_h$ | 1.2012 | 1.2 | 0.10 % | 0.2 % |
+
 ## Running
 
 ```sh
@@ -53,7 +66,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Thermodynamics and statistical mechanics: Carnot cycle, heat equation, Brownian motion, van der Waals gas, entropy of mixing and Fick's law.
+Thermodynamics and statistical mechanics: heat equation, Brownian motion, van der Waals gas, entropy of mixing and Fick's law.
 
 ## License
 
