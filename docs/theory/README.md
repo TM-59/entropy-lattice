@@ -2,13 +2,14 @@
 
 Why the program is correct, from the repository alone: every law, theorem and numerical rule the code relies on, each stated in Markdown **with a figure**, the place in the code that implements it, and the test that checks it against theory within a stated tolerance.
 
-- Units: $J = 1$, $k_B = 1$; energies and temperatures are pure numbers; quantities are per spin unless stated.
+- Units: each page states its own; most set $k_B = 1$ and make energies and temperatures pure numbers.
 - Figures and the numbers quoted in the text are produced by the code itself: `make theory-figs` rewrites [figures/](figures/) and [figures/values.md](figures/values.md).
 - `make theory-check` fails when a statement has no figure, a link or figure is broken, a referenced function or test no longer exists, or a public function is missing from the tables below.
 
 ## Pages
 
 1. [The Ising model with Metropolis sampling](01-ising.md) — energy and the Boltzmann distribution, the Metropolis rule, Onsager's $T_c$ and energy, Yang's magnetisation, the specific-heat peak
+2. [The hard-disc gas and the Maxwell–Boltzmann distribution](02-maxwell-boltzmann.md) — motion from collision to collision, the relaxed speeds, the pressure of a dilute gas
 
 ## How the pieces depend on each other
 
@@ -21,6 +22,9 @@ flowchart TD
     S02 --> S04
     S03 --> S05["S05 specific-heat peak at T_c"]
     S02 --> S05
+    S06["S06 hard discs, collision to collision"] --> S07["S07 Maxwell-Boltzmann speeds"]
+    S06 --> S08["S08 pressure of a dilute gas"]
+    S07 --> S08
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -32,8 +36,13 @@ flowchart TD
 | S03 | Onsager: $T_c = 2/\ln(1+\sqrt 2)$ and the exact energy $e(T)$ | [1](01-ising.md) | `figures/energy.svg` | `src/ising.c#ising_critical_temperature`, `src/ising.c#ising_onsager_energy` | `tests/test_ising.c#test_energy_matches_onsager` |
 | S04 | Yang's spontaneous magnetisation; the Binder cumulants cross at $T_c$ | [1](01-ising.md) | `figures/magnetisation.svg`, `figures/binder.svg` | `src/ising.c#ising_yang_magnetisation`, `src/ising.c#ising_run` | `tests/test_ising.c#test_magnetisation_matches_yang`, `tests/test_ising.c#test_binder_crossing_is_near_tc` |
 | S05 | The specific heat peaks at $T_c$ (within $O(1/L)$) | [1](01-ising.md) | `figures/specific-heat.svg` | `src/ising.c#ising_run` | `tests/test_ising.c#test_specific_heat_peaks_near_tc` |
+| S06 | Hard discs move freely until they touch and then exchange the velocity components along the line of centres, which conserves the energy | [2](02-maxwell-boltzmann.md) | `figures/discs-box.svg` | `src/discs.c#discs_init`, `src/discs.c#discs_run`, `src/discs.c#discs_energy` | `tests/test_discs.c#test_discs_conserve_energy_and_do_not_overlap` |
+| S07 | The speeds relax to $f(v) = (v/T)\,e^{-v^2/2T}$ with $T = E/N$ | [2](02-maxwell-boltzmann.md) | `figures/discs-speeds.svg`, `figures/discs-relaxation.svg` | `src/discs.c#maxwell_speed_density`, `src/discs.c#maxwell_speed_cdf`, `src/discs.c#maxwell_chi_squared`, `src/discs.c#discs_temperature` | `tests/test_discs.c#test_discs_relax_to_maxwell_boltzmann`, `tests/test_discs.c#test_maxwell_density_and_moments` |
+| S08 | A dilute gas of discs has the pressure $pA = NT(1 + 2\eta)$ | [2](02-maxwell-boltzmann.md) | `figures/discs-pressure.svg` | `src/discs.c#discs_compressibility`, `src/discs.c#discs_reset_counters` | `tests/test_discs.c#test_discs_relax_to_maxwell_boltzmann` |
 
 ## Checks and tolerances
+
+### Ising model
 
 | Test | What is compared | Tolerance |
 |---|---|---|
@@ -44,6 +53,18 @@ flowchart TD
 | `test_binder_crossing_is_near_tc` | crossing of $U(T)$ for $L = 8$ and $L = 16$ against $T_c$ | 2 % |
 | `test_specific_heat_peaks_near_tc` | 32 × 32: fitted peak temperature of $c(T)$ against $T_c$ | 2 % |
 
+### Hard-disc gas
+
+All runs use 400 discs covering 1 % of a unit box, started with the speed $\sqrt 2$ ($T = 1$), and fixed seeds.
+
+| Test | What is compared | Tolerance | Why this tolerance |
+|---|---|---|---|
+| `test_discs_conserve_energy_and_do_not_overlap` | 40 000 collisions: relative change of the energy; deepest overlap of a pair or with a wall, relative to contact | $1 \times 10^{-10}$; $1 \times 10^{-9}$ | rounding only: some $10^5$ events of $10^{-16}$ each, divided by a radius of 0.003 |
+| `test_discs_relax_to_maxwell_boltzmann` | $\chi^2$ in 20 equiprobable bins: 400 initial speeds; 20 000 speeds from 50 snapshots, 10 collisions per disc apart, after 20 collisions per disc | above 1000; below 43.82 | the 99.9 % point of $\chi^2$ with 19 degrees of freedom: a correct gas fails once in 1000 seeds |
+| — | the same speeds: $\langle v^4 \rangle / \langle v^2 \rangle^2$ against $2N/(N + 1)$ | 3 % | 4 standard errors of 20 000 samples at fixed energy are 2.8 % |
+| — | $pA/NT$ against $1 + 2\eta$ | 3 % | some 40 000 wall collisions give a standard error of 0.6 % |
+| `test_maxwell_density_and_moments` | $f$ against the slope of $F$; mean and mean square of $f$ against $\sqrt{\pi T/2}$ and $2T$ | $1 \times 10^{-8}$; $1 \times 10^{-6}$ (relative) | errors of the difference quotient and of the midpoint sum |
+
 ## Public functions that state no law
 
 These are plumbing; they appear here so that the check can tell "not a law" from "forgotten".
@@ -52,4 +73,6 @@ These are plumbing; they appear here so that the check can tell "not a law" from
 |---|---|
 | `src/ising.c#ising_free` | releases the spin array |
 | `src/ising.c#ising_uniform` | the SplitMix64 random number generator, uniform on $[0, 1)$ |
+| `src/discs.c#discs_free` | releases the arrays of the gas |
+| `src/rng.c#rng_uniform` | the SplitMix64 generator for the models after the first, uniform on $[0, 1)$ |
 | `src/svg.c#svg_plot` | writes the line and point charts of this handbook (`make theory-figs`) |
