@@ -168,3 +168,29 @@ Ising: Tc = 2 / ln(1 + sqrt 2) = 2.269185.
 | carnot rate | x = 0.175 | efficiency 0.145454545 (theory 0.145454545) |
 | carnot rate | x = 0.200 | efficiency 0.100000000 (theory 0.100000000) |
 | carnot rate | x = 0.225 | efficiency 0.051612903 (theory 0.051612903) |
+| heat decay | mode 1, t = 0.00 s | amplitude 1.000000 (theory 1.000000) |
+| heat decay | mode 1, t = 100.00 s | amplitude 0.630075 (theory 0.630087) |
+| heat decay | mode 1, t = 200.05 s | amplitude 0.396897 (theory 0.396912) |
+| heat decay | mode 1, t = 300.05 s | amplitude 0.250075 (theory 0.250089) |
+| heat decay | mode 1, t = 400.00 s | amplitude 0.157605 (theory 0.157617) |
+| heat decay | mode 2, t = 0.00 s | amplitude 1.000000 (theory 1.000000) |
+| heat decay | mode 2, t = 100.00 s | amplitude 0.157569 (theory 0.157617) |
+| heat decay | mode 2, t = 200.05 s | amplitude 0.024803 (theory 0.024818) |
+| heat decay | mode 2, t = 300.05 s | amplitude 0.003908 (theory 0.003912) |
+| heat decay | mode 2, t = 400.00 s | amplitude 0.000616 (theory 0.000617) |
+| heat decay | mode 3, t = 0.00 s | amplitude 1.000000 (theory 1.000000) |
+| heat decay | mode 3, t = 100.00 s | amplitude 0.015629 (theory 0.015653) |
+| heat decay | mode 3, t = 200.05 s | amplitude 0.000244 (theory 0.000244) |
+| heat decay | mode 3, t = 300.05 s | amplitude 0.000004 (theory 0.000004) |
+| heat decay | mode 3, t = 400.00 s | amplitude 0.000000 (theory 0.000000) |
+| heat profiles | t = 0.00 s | middle 55.0000, largest difference from theory 3.55e-14 |
+| heat profiles | t = 20.03 s | middle 42.9856, largest difference from theory 2.15e-03 |
+| heat profiles | t = 80.02 s | middle 28.1776, largest difference from theory 1.08e-03 |
+| heat profiles | t = 240.01 s | middle 13.2009, largest difference from theory 6.04e-04 |
+| heat convergence | 10 intervals | relative error 4.077e-03 |
+| heat convergence | 20 intervals | relative error 1.016e-03 |
+| heat convergence | 40 intervals | relative error 2.537e-04 |
+| heat convergence | 80 intervals | relative error 6.342e-05 |
+| heat convergence | 160 intervals | relative error 1.585e-05 |
+| heat stability | r = 0.51, 60 steps | amplitude 5.075065 (|g|^j = 5.075065) |
+| heat stability | r = 0.49, 60 steps | amplitude 0.040430 (|g|^j = 0.040430) |

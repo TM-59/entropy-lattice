@@ -52,6 +52,19 @@ An ideal-gas engine between two baths whose heat and work are integrated along t
 | Finite rate $x = 0.1$ | 0.266666667 | 0.266666667 | $6.7 \times 10^{-13}$ | $1 \times 10^{-8}$ |
 | Loss divided by $x$ at $x = 0.001$, against $2T_c/T_h$ | 1.2012 | 1.2 | 0.10 % | 0.2 % |
 
+### Heat equation
+
+A rod with its ends kept at zero, stepped explicitly on a grid ([src/heat.c](src/heat.c), theory in [docs/theory/04-heat-equation.md](docs/theory/04-heat-equation.md)).
+
+![Decay of three sine modes, simulated and in theory](docs/theory/figures/heat-decay.svg)
+
+| Check (rod of 0.5 m, $\alpha = 1.17 \times 10^{-4}$ m²/s) | Measured | Theory | Relative difference | Tolerance |
+|---|---|---|---|---|
+| Mode 1 after $1/\alpha k^2$, 100 intervals | 0.367850 | $e^{-\alpha k^2 t}$ = 0.367866 | $4.1 \times 10^{-5}$ | $1 \times 10^{-3}$ |
+| Mode 3 after $1/\alpha k^2$, 100 intervals | 0.368002 | $e^{-\alpha k^2 t}$ = 0.368138 | $3.7 \times 10^{-4}$ | $1 \times 10^{-3}$ |
+| Order in the grid spacing | 2.0012 | 2 | 0.06 % | 2 % |
+| Mode 19 of 20 intervals after 10 steps, $r = 0.4$ | 0.005124235 | $(1 - 4r\sin^2(19\pi/40))^{10}$ | $2.9 \times 10^{-15}$ | $1 \times 10^{-10}$ |
+
 ## Running
 
 ```sh
@@ -66,7 +79,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Thermodynamics and statistical mechanics: heat equation, Brownian motion, van der Waals gas, entropy of mixing and Fick's law.
+Thermodynamics and statistical mechanics: Brownian motion, van der Waals gas, entropy of mixing and Fick's law.
 
 ## License
 
