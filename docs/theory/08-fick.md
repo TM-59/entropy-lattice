@@ -66,7 +66,7 @@ The concentration at $x = 0$ stays at $c_0/2$, and four times the time carries t
 
 **Code.** `dye_front` in `src/diffusion.c` evaluates the profile per $c_0$ and `dye_front_amount` the amount beyond $x = 0$; the simulated dye is the walk of `dye_step`.
 
-**Tests.** `test_dye_front_matches_the_error_function` (4000 walkers per site on 120 sites: after 100 and 400 steps every site within 0.032 $c_0$ of the error function, the amount within 3.2 % and 2.3 % of $\sqrt{Dt/\pi}$, their ratio within 4 % of 2) and `test_dye_solutions_obey_fick` (the closed forms against $\partial_t c = D\,\partial_x^2 c$ by difference quotients, relative $1 \times 10^{-6}$).
+**Tests.** `test_dye_front_matches_the_error_function` (16 000 walkers per site on 120 sites: after 100 and 400 steps every site within 0.032 $c_0$ of the error function, the amount within 3.2 % and 2.3 % of $\sqrt{Dt/\pi}$, their ratio within 4 % of 2) and `test_dye_solutions_obey_fick` (the closed forms against $\partial_t c = D\,\partial_x^2 c$ by difference quotients, relative $1 \times 10^{-6}$).
 
 ## References
 

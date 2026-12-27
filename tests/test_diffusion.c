@@ -104,7 +104,7 @@ static void test_fick_flux_is_d_times_the_gradient(void)
 /* S23: a dye that fills the left half: profile and amount after t and 4 t. */
 static void test_dye_front_matches_the_error_function(void)
 {
-    enum { HALF = 120, FULL = 4000 };
+    enum { HALF = 120, FULL = 16000 };
     const int until[2] = {100, 400};
     const double tolerance[2] = {0.032, 0.023};
     DyeLine line;
