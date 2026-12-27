@@ -2,7 +2,7 @@
 
 Written by `make theory-figs` (tests/theory_figs.c); do not edit by hand.
 
-Tc = 2 / ln(1 + sqrt 2) = 2.269185.
+Ising: Tc = 2 / ln(1 + sqrt 2) = 2.269185.
 
 | Figure | Point | Value |
 |---|---|---|
