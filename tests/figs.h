@@ -16,5 +16,7 @@ int figs_carnot(void);
 int figs_heat(void);
 int figs_brownian(void);
 int figs_vdw(void);
+int figs_mixing(void);
+int figs_diffusion(void);
 
 #endif
