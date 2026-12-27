@@ -2,7 +2,7 @@
 
 Written by `make theory-figs` (tests/theory_figs.c); do not edit by hand.
 
-Tc = 2 / ln(1 + sqrt 2) = 2.269185.
+Ising: Tc = 2 / ln(1 + sqrt 2) = 2.269185.
 
 | Figure | Point | Value |
 |---|---|---|
@@ -117,3 +117,136 @@ Tc = 2 / ln(1 + sqrt 2) = 2.269185.
 | specific heat | T = 2.95 | 16 x 16 0.4290, 32 x 32 0.4251 |
 | specific heat | T = 3.00 | 16 x 16 0.4056, 32 x 32 0.4031 |
 | specific heat | largest sampled | 16 x 16 at T = 2.30, 32 x 32 at T = 2.30 |
+| discs box | 4000 collisions | energy 400.000000000001 (start 400) |
+| discs speeds | 0.00 <= v < 0.25 | 651 of 20000 (theory 615.3) |
+| discs speeds | 0.25 <= v < 0.50 | 1766 of 20000 (theory 1734.7) |
+| discs speeds | 0.50 <= v < 0.75 | 2491 of 20000 (theory 2553.1) |
+| discs speeds | 0.75 <= v < 1.00 | 2958 of 20000 (theory 2966.2) |
+| discs speeds | 1.00 <= v < 1.25 | 2969 of 20000 (theory 2973.9) |
+| discs speeds | 1.25 <= v < 1.50 | 2678 of 20000 (theory 2663.6) |
+| discs speeds | 1.50 <= v < 1.75 | 2115 of 20000 (theory 2167.7) |
+| discs speeds | 1.75 <= v < 2.00 | 1633 of 20000 (theory 1618.6) |
+| discs speeds | 2.00 <= v < 2.25 | 1135 of 20000 (theory 1115.5) |
+| discs speeds | 2.25 <= v < 2.50 | 733 of 20000 (theory 712.5) |
+| discs speeds | 2.50 <= v < 2.75 | 428 of 20000 (theory 422.9) |
+| discs speeds | 2.75 <= v < 3.00 | 242 of 20000 (theory 233.7) |
+| discs speeds | 3.00 <= v < 3.25 | 106 of 20000 (theory 120.5) |
+| discs speeds | 3.25 <= v < 3.50 | 57 of 20000 (theory 58.0) |
+| discs speeds | 3.50 <= v < 3.75 | 25 of 20000 (theory 26.1) |
+| discs speeds | 3.75 <= v < 4.00 | 9 of 20000 (theory 11.0) |
+| discs speeds | 4.00 <= v < 4.25 | 2 of 20000 (theory 4.3) |
+| discs speeds | 4.25 <= v < 4.50 | 0 of 20000 (theory 1.6) |
+| discs speeds | 4.50 <= v < 4.75 | 0 of 20000 (theory 0.5) |
+| discs speeds | 4.75 <= v < 5.00 | 1 of 20000 (theory 0.2) |
+| discs speeds | 20 bins of equal probability | chi-squared 23.54 (19 degrees of freedom, 99.9 % point 43.82) |
+| discs relaxation | 0 collisions per disc | <v^4> / <v^2>^2 = 1.0000 (relaxed 1.9950) |
+| discs relaxation | 2 collisions per disc | <v^4> / <v^2>^2 = 1.4742 (relaxed 1.9950) |
+| discs relaxation | 4 collisions per disc | <v^4> / <v^2>^2 = 1.7258 (relaxed 1.9950) |
+| discs relaxation | 6 collisions per disc | <v^4> / <v^2>^2 = 1.8771 (relaxed 1.9950) |
+| discs relaxation | 8 collisions per disc | <v^4> / <v^2>^2 = 1.9223 (relaxed 1.9950) |
+| discs relaxation | 10 collisions per disc | <v^4> / <v^2>^2 = 1.9818 (relaxed 1.9950) |
+| discs relaxation | 12 collisions per disc | <v^4> / <v^2>^2 = 2.0000 (relaxed 1.9950) |
+| discs relaxation | 14 collisions per disc | <v^4> / <v^2>^2 = 2.0124 (relaxed 1.9950) |
+| discs relaxation | 16 collisions per disc | <v^4> / <v^2>^2 = 1.9702 (relaxed 1.9950) |
+| discs pressure | eta = 0.0101 | pA / NT = 1.0206 (1 + 2 eta = 1.0202, Henderson 1.0206) |
+| discs pressure | eta = 0.0255 | pA / NT = 1.0525 (1 + 2 eta = 1.0509, Henderson 1.0530) |
+| discs pressure | eta = 0.0513 | pA / NT = 1.1089 (1 + 2 eta = 1.1026, Henderson 1.1114) |
+| discs pressure | eta = 0.1037 | pA / NT = 1.2369 (1 + 2 eta = 1.2073, Henderson 1.2464) |
+| discs pressure | eta = 0.1568 | pA / NT = 1.3913 (1 + 2 eta = 1.3136, Henderson 1.4107) |
+| discs pressure | eta = 0.2105 | pA / NT = 1.5807 (1 + 2 eta = 1.4210, Henderson 1.6132) |
+| discs pressure | eta = 0.2647 | pA / NT = 1.8077 (1 + 2 eta = 1.5294, Henderson 1.8659) |
+| carnot cycle | x = 0.0 | Qh 346.573590, Qc -207.944154, W 138.629436, efficiency 0.400000000 (theory 0.400000000, Carnot 0.400000000), Qh / Th + Qc / Tc = -2.676e-14 |
+| carnot cycle | x = 0.1 | Qh 315.066900, Qc -231.049060, W 84.017840, efficiency 0.266666667 (theory 0.266666667, Carnot 0.400000000), Qh / Th + Qc / Tc = -1.400e-01 |
+| carnot rate | x = 0.001 | efficiency 0.398798799 (theory 0.398798799) |
+| carnot rate | x = 0.010 | efficiency 0.387878788 (theory 0.387878788) |
+| carnot rate | x = 0.025 | efficiency 0.369230769 (theory 0.369230769) |
+| carnot rate | x = 0.050 | efficiency 0.336842105 (theory 0.336842105) |
+| carnot rate | x = 0.075 | efficiency 0.302702703 (theory 0.302702703) |
+| carnot rate | x = 0.100 | efficiency 0.266666667 (theory 0.266666667) |
+| carnot rate | x = 0.125 | efficiency 0.228571429 (theory 0.228571429) |
+| carnot rate | x = 0.150 | efficiency 0.188235294 (theory 0.188235294) |
+| carnot rate | x = 0.175 | efficiency 0.145454545 (theory 0.145454545) |
+| carnot rate | x = 0.200 | efficiency 0.100000000 (theory 0.100000000) |
+| carnot rate | x = 0.225 | efficiency 0.051612903 (theory 0.051612903) |
+| heat decay | mode 1, t = 0.00 s | amplitude 1.000000 (theory 1.000000) |
+| heat decay | mode 1, t = 100.00 s | amplitude 0.630075 (theory 0.630087) |
+| heat decay | mode 1, t = 200.05 s | amplitude 0.396897 (theory 0.396912) |
+| heat decay | mode 1, t = 300.05 s | amplitude 0.250075 (theory 0.250089) |
+| heat decay | mode 1, t = 400.00 s | amplitude 0.157605 (theory 0.157617) |
+| heat decay | mode 2, t = 0.00 s | amplitude 1.000000 (theory 1.000000) |
+| heat decay | mode 2, t = 100.00 s | amplitude 0.157569 (theory 0.157617) |
+| heat decay | mode 2, t = 200.05 s | amplitude 0.024803 (theory 0.024818) |
+| heat decay | mode 2, t = 300.05 s | amplitude 0.003908 (theory 0.003912) |
+| heat decay | mode 2, t = 400.00 s | amplitude 0.000616 (theory 0.000617) |
+| heat decay | mode 3, t = 0.00 s | amplitude 1.000000 (theory 1.000000) |
+| heat decay | mode 3, t = 100.00 s | amplitude 0.015629 (theory 0.015653) |
+| heat decay | mode 3, t = 200.05 s | amplitude 0.000244 (theory 0.000244) |
+| heat decay | mode 3, t = 300.05 s | amplitude 0.000004 (theory 0.000004) |
+| heat decay | mode 3, t = 400.00 s | amplitude 0.000000 (theory 0.000000) |
+| heat profiles | t = 0.00 s | middle 55.0000, largest difference from theory 3.55e-14 |
+| heat profiles | t = 20.03 s | middle 42.9856, largest difference from theory 2.15e-03 |
+| heat profiles | t = 80.02 s | middle 28.1776, largest difference from theory 1.08e-03 |
+| heat profiles | t = 240.01 s | middle 13.2009, largest difference from theory 6.04e-04 |
+| heat convergence | 10 intervals | relative error 4.077e-03 |
+| heat convergence | 20 intervals | relative error 1.016e-03 |
+| heat convergence | 40 intervals | relative error 2.537e-04 |
+| heat convergence | 80 intervals | relative error 6.342e-05 |
+| heat convergence | 160 intervals | relative error 1.585e-05 |
+| heat stability | r = 0.51, 60 steps | amplitude 5.075065 (|g|^j = 5.075065) |
+| heat stability | r = 0.49, 60 steps | amplitude 0.040430 (|g|^j = 0.040430) |
+| brownian velocity | sphere of 1 um in water | tau = 6.5543e-08 s, D = 4.9075e-13 m^2/s |
+| brownian velocity | t = 0 tau | correlation 1.0051 (theory 1.0000) |
+| brownian velocity | t = 1 tau | correlation 0.3708 (theory 0.3679) |
+| brownian velocity | t = 2 tau | correlation 0.1353 (theory 0.1353) |
+| brownian velocity | t = 3 tau | correlation 0.0470 (theory 0.0498) |
+| brownian velocity | t = 4 tau | correlation 0.0166 (theory 0.0183) |
+| brownian velocity | t = 5 tau | correlation 0.0048 (theory 0.0067) |
+| brownian msd | t = 0.05 tau | <x^2> = 7.8703e-23 m^2 (theory 7.9089e-23, 2 D t = 3.2165e-21) |
+| brownian msd | t = 0.10 tau | <x^2> = 3.0960e-22 m^2 (theory 3.1119e-22, 2 D t = 6.4330e-21) |
+| brownian msd | t = 0.20 tau | <x^2> = 1.1980e-21 m^2 (theory 1.2049e-21, 2 D t = 1.2866e-20) |
+| brownian msd | t = 0.40 tau | <x^2> = 4.5061e-21 m^2 (theory 4.5237e-21, 2 D t = 2.5732e-20) |
+| brownian msd | t = 0.80 tau | <x^2> = 1.5984e-20 m^2 (theory 1.6039e-20, 2 D t = 5.1464e-20) |
+| brownian msd | t = 1.60 tau | <x^2> = 5.1332e-20 m^2 (theory 5.1586e-20, 2 D t = 1.0293e-19) |
+| brownian msd | t = 3.20 tau | <x^2> = 1.4411e-19 m^2 (theory 1.4415e-19, 2 D t = 2.0586e-19) |
+| brownian msd | t = 6.40 tau | <x^2> = 3.4876e-19 m^2 (theory 3.4749e-19, 2 D t = 4.1171e-19) |
+| brownian msd | t = 12.80 tau | <x^2> = 7.5792e-19 m^2 (theory 7.5909e-19, 2 D t = 8.2342e-19) |
+| brownian msd | t = 25.60 tau | <x^2> = 1.5841e-18 m^2 (theory 1.5825e-18, 2 D t = 1.6468e-18) |
+| brownian msd | t = 51.20 tau | <x^2> = 3.2357e-18 m^2 (theory 3.2294e-18, 2 D t = 3.2937e-18) |
+| brownian msd | t = 102.40 tau | <x^2> = 6.5349e-18 m^2 (theory 6.5231e-18, 2 D t = 6.5874e-18) |
+| brownian msd | t = 204.80 tau | <x^2> = 1.3113e-17 m^2 (theory 1.3110e-17, 2 D t = 1.3175e-17) |
+| brownian msd | t = 409.60 tau | <x^2> = 2.6112e-17 m^2 (theory 2.6285e-17, 2 D t = 2.6350e-17) |
+| brownian paths | t = 400 tau = 2.622e-05 s | sqrt(2 D t) = 5.073 nm |
+| brownian radius | a = 0.100 um | D = 2.4667 um^2/s (theory 2.4537) |
+| brownian radius | a = 0.125 um | D = 1.9443 um^2/s (theory 1.9630) |
+| brownian radius | a = 0.200 um | D = 1.2099 um^2/s (theory 1.2269) |
+| brownian radius | a = 0.300 um | D = 0.8176 um^2/s (theory 0.8179) |
+| brownian radius | a = 0.500 um | D = 0.4904 um^2/s (theory 0.4907) |
+| vdw isotherms | critical point found, a = 0.3657, b = 4.284e-5 | T 304.2058 K, V 128.5200 cm^3/mol, p 73.8010 bar (8a/27Rb 304.2058, 3b 128.5200, a/27b^2 73.8010) |
+| vdw critical | T = 0.94 Tc | largest slope 0.42452 pc / Vc |
+| vdw critical | T = 0.95 Tc | largest slope 0.34476 pc / Vc |
+| vdw critical | T = 0.96 Tc | largest slope 0.26863 pc / Vc |
+| vdw critical | T = 0.97 Tc | largest slope 0.19611 pc / Vc |
+| vdw critical | T = 0.98 Tc | largest slope 0.12717 pc / Vc |
+| vdw critical | T = 0.99 Tc | largest slope 0.06180 pc / Vc |
+| vdw critical | T = 1.00 Tc | largest slope 0.00000 pc / Vc |
+| vdw critical | T = 1.01 Tc | largest slope -0.05819 pc / Vc |
+| vdw critical | T = 1.02 Tc | largest slope -0.11273 pc / Vc |
+| vdw critical | T = 1.03 Tc | largest slope -0.16353 pc / Vc |
+| vdw critical | T = 1.04 Tc | largest slope -0.21042 pc / Vc |
+| vdw critical | T = 1.05 Tc | largest slope -0.25313 pc / Vc |
+| vdw critical | T = 1.06 Tc | largest slope -0.29108 pc / Vc |
+| vdw coexistence | T = 0.80 Tc | p 0.38336 pc, liquid 0.51741 Vc (table 0.5174), gas 4.17246 Vc (table 4.172) |
+| vdw coexistence | T = 0.90 Tc | p 0.64700 pc, liquid 0.60340 Vc (table 0.6034), gas 2.34884 Vc (table 2.349) |
+| vdw coexistence | T = 0.95 Tc | p 0.81188 pc, liquid 0.68412 Vc (table 0.6841), gas 1.72707 Vc (table 1.727) |
+| vdw coexistence | T = 0.99 Tc | p 0.96048 pc, liquid 0.83091 Vc (table 0.8309), gas 1.24295 Vc (table 1.243) |
+| vdw density gap | 1 - T / Tc = 1.000e-05 | (nl - ng) / nc = 0.012649, over the square root 3.99999 |
+| vdw density gap | 1 - T / Tc = 2.512e-05 | (nl - ng) / nc = 0.020047, over the square root 3.99997 |
+| vdw density gap | 1 - T / Tc = 6.310e-05 | (nl - ng) / nc = 0.031773, over the square root 3.99993 |
+| vdw density gap | 1 - T / Tc = 1.585e-04 | (nl - ng) / nc = 0.050355, over the square root 3.99984 |
+| vdw density gap | 1 - T / Tc = 3.981e-04 | (nl - ng) / nc = 0.079802, over the square root 3.99959 |
+| vdw density gap | 1 - T / Tc = 1.000e-03 | (nl - ng) / nc = 0.126458, over the square root 3.99896 |
+| vdw density gap | 1 - T / Tc = 2.512e-03 | (nl - ng) / nc = 0.200344, over the square root 3.99739 |
+| vdw density gap | 1 - T / Tc = 6.310e-03 | (nl - ng) / nc = 0.317210, over the square root 3.99343 |
+| vdw density gap | 1 - T / Tc = 1.585e-02 | (nl - ng) / nc = 0.501490, over the square root 3.98348 |
+| vdw density gap | 1 - T / Tc = 3.981e-02 | (nl - ng) / nc = 0.789795, over the square root 3.95835 |
+| vdw density gap | 1 - T / Tc = 1.000e-01 | (nl - ng) / nc = 1.231529, over the square root 3.89444 |

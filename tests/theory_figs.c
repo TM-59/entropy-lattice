@@ -1,8 +1,10 @@
 /* Regenerates the figures of docs/theory and the measured values quoted there:
  *   ./theory_figs docs/theory/figures
- * Every curve is computed by src/ising.c; nothing is drawn by hand. */
+ * The Ising figures are here; each further model has its own tests/figs_<model>.c. Every curve is
+ * computed by the models in src; nothing is drawn by hand. */
 #include "../src/ising.h"
 #include "../src/svg.h"
+#include "figs.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -11,9 +13,9 @@
 enum { MAXP = 64 };
 
 static char dir[512];
-static FILE *values;
+FILE *values;
 
-static const char *path(const char *name)
+const char *fig_path(const char *name)
 {
     static char buf[600];
     snprintf(buf, sizeof buf, "%s/%s", dir, name);
@@ -38,7 +40,7 @@ static int snapshots(void)
     const double factor[3] = {0.8, 1.0, 1.25};
     const char *label[3] = {"T = 0.8 Tc", "T = Tc", "T = 1.25 Tc"};
     double tc = ising_critical_temperature();
-    FILE *fp = fopen(path("snapshots.svg"), "w");
+    FILE *fp = fopen(fig_path("snapshots.svg"), "w");
     if (!fp) {
         return -1;
     }
@@ -120,7 +122,7 @@ static int acceptance(void)
     }
     Chart c = {"Metropolis acceptance probability", "energy change dE (J)", "acceptance",
                -8, 8, 0, 1.2, NULL, 0, 4};
-    return svg_plot(path("acceptance.svg"), &c, s, 6);
+    return svg_plot(fig_path("acceptance.svg"), &c, s, 6);
 }
 
 static int energy(void)
@@ -142,7 +144,7 @@ static int energy(void)
                    {"sampled, 32 x 32", mt, me, n, "#1f77b4", SVG_DOTS}};
     Chart c = {"Energy per spin", "temperature T (J / k_B)", "e = <H> / N",
                1, 4, -2.4, 0, "Tc", ising_critical_temperature(), 6};
-    return svg_plot(path("energy.svg"), &c, s, 2);
+    return svg_plot(fig_path("energy.svg"), &c, s, 2);
 }
 
 static int magnetisation(void)
@@ -166,7 +168,7 @@ static int magnetisation(void)
                    {"sampled, 32 x 32", mt, m32, n, "#1f77b4", SVG_DOTS}};
     Chart c = {"Magnetisation per spin", "temperature T (J / k_B)", "<|M|> / N",
                1, 3.5, 0, 1.0, "Tc", ising_critical_temperature(), 5};
-    return svg_plot(path("magnetisation.svg"), &c, s, 3);
+    return svg_plot(fig_path("magnetisation.svg"), &c, s, 3);
 }
 
 static int binder(void)
@@ -185,7 +187,7 @@ static int binder(void)
                    {"U, 16 x 16", t, u16, n, "#1f77b4", SVG_LINE_DOTS}};
     Chart c = {"Binder cumulant", "temperature T (J / k_B)", "U = 1 - <M^4> / (3 <M^2>^2)",
                2, 2.6, 0, 0.72, "Tc", ising_critical_temperature(), 6};
-    return svg_plot(path("binder.svg"), &c, s, 2);
+    return svg_plot(fig_path("binder.svg"), &c, s, 2);
 }
 
 static int specific_heat(void)
@@ -208,7 +210,7 @@ static int specific_heat(void)
                    {"sampled, 32 x 32", t, c32, n, "#1f77b4", SVG_LINE_DOTS}};
     Chart c = {"Specific heat per spin", "temperature T (J / k_B)", "c = Var(H) / (N T^2)",
                1.8, 3, 0, 2.4, "Tc", ising_critical_temperature(), 6};
-    return svg_plot(path("specific-heat.svg"), &c, s, 2);
+    return svg_plot(fig_path("specific-heat.svg"), &c, s, 2);
 }
 
 int main(int argc, char **argv)
@@ -218,20 +220,21 @@ int main(int argc, char **argv)
         return 2;
     }
     snprintf(dir, sizeof dir, "%s", argv[1]);
-    values = fopen(path("values.md"), "w");
+    values = fopen(fig_path("values.md"), "w");
     if (!values) {
         return 1;
     }
     fprintf(values, "# Measured values\n\nWritten by `make theory-figs` (tests/theory_figs.c); "
-                    "do not edit by hand.\n\nTc = 2 / ln(1 + sqrt 2) = %.6f.\n\n"
+                    "do not edit by hand.\n\nIsing: Tc = 2 / ln(1 + sqrt 2) = %.6f.\n\n"
                     "| Figure | Point | Value |\n|---|---|---|\n",
             ising_critical_temperature());
-    int rc = snapshots() | acceptance() | energy() | magnetisation() | binder() | specific_heat();
+    int rc = snapshots() | acceptance() | energy() | magnetisation() | binder() | specific_heat() |
+             figs_discs() | figs_carnot() | figs_heat() | figs_brownian() |
+             figs_vdw();
     fclose(values);
     if (rc != 0) {
         fprintf(stderr, "theory_figs: could not write a figure\n");
         return 1;
     }
-    printf("theory_figs: wrote 6 figures and values.md to %s\n", dir);
     return 0;
 }
