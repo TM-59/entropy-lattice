@@ -26,6 +26,45 @@ What `make test` compares with theory (measured on the current code):
 
 The specific-heat peak of a finite lattice sits above $T_c$ by an amount that shrinks as $1/L$; the figure in the handbook shows it moving towards $T_c$ from 16 × 16 to 32 × 32.
 
+### Hard-disc gas and the Maxwell–Boltzmann distribution
+
+400 hard discs in a box, all started with the same speed and moved exactly from collision to collision ([src/discs.c](src/discs.c), theory in [docs/theory/02-maxwell-boltzmann.md](docs/theory/02-maxwell-boltzmann.md)).
+
+![Speed histogram of the relaxed gas on the Maxwell-Boltzmann density](docs/theory/figures/discs-speeds.svg)
+
+| Check (400 discs covering 1 % of the box, $T = E/N = 1$) | Measured | Theory | Difference | Tolerance |
+|---|---|---|---|---|
+| $\chi^2$ of 20 000 speeds in 20 equiprobable bins (7600 for the 400 speeds at the start) | 17.3 | 19 on average | — | below 43.82, the 99.9 % point |
+| $\langle v^4 \rangle / \langle v^2 \rangle^2$ | 2.0045 | $2N/(N + 1) = 1.9950$ | 0.48 % | 3 % |
+| Pressure on the walls, $pA/NT$ | 1.0203 | $1 + 2\eta = 1.02$ | 0.03 % | 3 % |
+| Change of the energy over 40 000 collisions | $2.8 \times 10^{-16}$ | constant | — | $1 \times 10^{-10}$ |
+
+### Carnot cycle
+
+An ideal-gas engine between two baths whose heat and work are integrated along the four strokes, infinitely slow or at a finite rate ([src/carnot.c](src/carnot.c), theory in [docs/theory/03-carnot.md](docs/theory/03-carnot.md)).
+
+![Efficiency of the simulated engine against its rate, with Carnot's limit](docs/theory/figures/carnot-rate.svg)
+
+| Efficiency for $T_h = 500$, $T_c = 300$ | Measured | Theory | Relative difference | Tolerance |
+|---|---|---|---|---|
+| Infinitely slow, $1 - T_c/T_h$ | 0.400000000 | 0.400000000 | $5.6 \times 10^{-14}$ | $1 \times 10^{-8}$ |
+| Finite rate $x = 0.01$, $1 - (T_c/T_h)(1 + x)/(1 - x)$ | 0.387878788 | 0.387878788 | $5.3 \times 10^{-13}$ | $1 \times 10^{-8}$ |
+| Finite rate $x = 0.1$ | 0.266666667 | 0.266666667 | $6.7 \times 10^{-13}$ | $1 \times 10^{-8}$ |
+| Loss divided by $x$ at $x = 0.001$, against $2T_c/T_h$ | 1.2012 | 1.2 | 0.10 % | 0.2 % |
+
+### Heat equation
+
+A rod with its ends kept at zero, stepped explicitly on a grid ([src/heat.c](src/heat.c), theory in [docs/theory/04-heat-equation.md](docs/theory/04-heat-equation.md)).
+
+![Decay of three sine modes, simulated and in theory](docs/theory/figures/heat-decay.svg)
+
+| Check (rod of 0.5 m, $\alpha = 1.17 \times 10^{-4}$ m²/s) | Measured | Theory | Relative difference | Tolerance |
+|---|---|---|---|---|
+| Mode 1 after $1/\alpha k^2$, 100 intervals | 0.367850 | $e^{-\alpha k^2 t}$ = 0.367866 | $4.1 \times 10^{-5}$ | $1 \times 10^{-3}$ |
+| Mode 3 after $1/\alpha k^2$, 100 intervals | 0.368002 | $e^{-\alpha k^2 t}$ = 0.368138 | $3.7 \times 10^{-4}$ | $1 \times 10^{-3}$ |
+| Order in the grid spacing | 2.0012 | 2 | 0.06 % | 2 % |
+| Mode 19 of 20 intervals after 10 steps, $r = 0.4$ | 0.005124235 | $(1 - 4r\sin^2(19\pi/40))^{10}$ | $2.9 \times 10^{-15}$ | $1 \times 10^{-10}$ |
+
 ## Running
 
 ```sh
@@ -40,7 +79,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Thermodynamics and statistical mechanics: Maxwell–Boltzmann gas, Carnot cycle, heat equation, Brownian motion, van der Waals gas, entropy of mixing and Fick's law.
+Thermodynamics and statistical mechanics: Brownian motion, van der Waals gas, entropy of mixing and Fick's law.
 
 ## License
 
