@@ -10,6 +10,7 @@ Why the program is correct, from the repository alone: every law, theorem and nu
 
 1. [The Ising model with Metropolis sampling](01-ising.md) — energy and the Boltzmann distribution, the Metropolis rule, Onsager's $T_c$ and energy, Yang's magnetisation, the specific-heat peak
 2. [The hard-disc gas and the Maxwell–Boltzmann distribution](02-maxwell-boltzmann.md) — motion from collision to collision, the relaxed speeds, the pressure of a dilute gas
+3. [The Carnot cycle](03-carnot.md) — the efficiency of a reversible engine, an engine at a finite rate
 
 ## How the pieces depend on each other
 
@@ -25,6 +26,7 @@ flowchart TD
     S06["S06 hard discs, collision to collision"] --> S07["S07 Maxwell-Boltzmann speeds"]
     S06 --> S08["S08 pressure of a dilute gas"]
     S07 --> S08
+    S09["S09 Carnot efficiency"] --> S10["S10 engine at a finite rate"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -39,6 +41,8 @@ flowchart TD
 | S06 | Hard discs move freely until they touch and then exchange the velocity components along the line of centres, which conserves the energy | [2](02-maxwell-boltzmann.md) | `figures/discs-box.svg` | `src/discs.c#discs_init`, `src/discs.c#discs_run`, `src/discs.c#discs_energy` | `tests/test_discs.c#test_discs_conserve_energy_and_do_not_overlap` |
 | S07 | The speeds relax to $f(v) = (v/T)\,e^{-v^2/2T}$ with $T = E/N$ | [2](02-maxwell-boltzmann.md) | `figures/discs-speeds.svg`, `figures/discs-relaxation.svg` | `src/discs.c#maxwell_speed_density`, `src/discs.c#maxwell_speed_cdf`, `src/discs.c#maxwell_chi_squared`, `src/discs.c#discs_temperature` | `tests/test_discs.c#test_discs_relax_to_maxwell_boltzmann`, `tests/test_discs.c#test_maxwell_density_and_moments` |
 | S08 | A dilute gas of discs has the pressure $pA = NT(1 + 2\eta)$ | [2](02-maxwell-boltzmann.md) | `figures/discs-pressure.svg` | `src/discs.c#discs_compressibility`, `src/discs.c#discs_reset_counters` | `tests/test_discs.c#test_discs_relax_to_maxwell_boltzmann` |
+| S09 | A reversible engine between $T_h$ and $T_c$ has the efficiency $1 - T_c/T_h$ | [3](03-carnot.md) | `figures/carnot-cycle.svg` | `src/carnot.c#carnot_efficiency`, `src/carnot.c#carnot_run` | `tests/test_carnot.c#test_carnot_efficiency_of_the_slow_engine` |
+| S10 | At the finite rate $x$ the efficiency is $1 - (T_c/T_h)(1 + x)/(1 - x)$, which tends to Carnot's as $x \to 0$ | [3](03-carnot.md) | `figures/carnot-rate.svg` | `src/carnot.c#carnot_lagged_efficiency`, `src/carnot.c#carnot_run` | `tests/test_carnot.c#test_carnot_efficiency_at_a_finite_rate`, `tests/test_carnot.c#test_carnot_is_the_limit_of_slow_engines` |
 
 ## Checks and tolerances
 
@@ -64,6 +68,17 @@ All runs use 400 discs covering 1 % of a unit box, started with the speed $\sqrt
 | — | the same speeds: $\langle v^4 \rangle / \langle v^2 \rangle^2$ against $2N/(N + 1)$ | 3 % | 4 standard errors of 20 000 samples at fixed energy are 2.8 % |
 | — | $pA/NT$ against $1 + 2\eta$ | 3 % | some 40 000 wall collisions give a standard error of 0.6 % |
 | `test_maxwell_density_and_moments` | $f$ against the slope of $F$; mean and mean square of $f$ against $\sqrt{\pi T/2}$ and $2T$ | $1 \times 10^{-8}$; $1 \times 10^{-6}$ (relative) | errors of the difference quotient and of the midpoint sum |
+
+### Carnot cycle
+
+$nR = 1$, 1000 Runge–Kutta steps per stroke for the slow engine and 4000 at a finite rate.
+
+| Test | What is compared | Tolerance | Why this tolerance |
+|---|---|---|---|
+| `test_carnot_efficiency_of_the_slow_engine` | $(T_h, T_c, \gamma, V_2/V_1)$ = (500, 300, 5/3, 2), (500, 300, 1.4, 3), (900, 280, 5/3, 1.5), (310, 300, 1.4, 2): simulated $W/Q_h$ against $1 - T_c/T_h$ | $1 \times 10^{-8}$ (relative) | the Runge–Kutta error of a stroke is about $10^{-12}$; the last engine turns only 3 % into work, which magnifies it |
+| — | $Q_h$ against $T_h\ln(V_2/V_1)$; $W - Q_h - Q_c$; $Q_h/T_h + Q_c/T_c$ | $1 \times 10^{-10}$ (relative) | the same error without the magnification |
+| `test_carnot_efficiency_at_a_finite_rate` | $x = 0.01, 0.05, 0.1, 0.2$: efficiency against $\eta(x)$; order; sign of $Q_h/T_h + Q_c/T_c$ | $1 \times 10^{-8}$ (relative); strictly falling; negative | the cycles are repeated until they close within $10^{-10}$ |
+| `test_carnot_is_the_limit_of_slow_engines` | $x = 0.001$: (Carnot's efficiency − simulated)/$x$ against $2T_c/T_h$ | 0.2 % | the next term of $\eta(x)$ is $x$ = 0.1 % of the first |
 
 ## Public functions that state no law
 
