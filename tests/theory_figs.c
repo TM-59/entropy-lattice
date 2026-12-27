@@ -230,7 +230,7 @@ int main(int argc, char **argv)
             ising_critical_temperature());
     int rc = snapshots() | acceptance() | energy() | magnetisation() | binder() | specific_heat() |
              figs_discs() | figs_carnot() | figs_heat() | figs_brownian() |
-             figs_vdw() | figs_mixing();
+             figs_vdw() | figs_mixing() | figs_diffusion();
     fclose(values);
     if (rc != 0) {
         fprintf(stderr, "theory_figs: could not write a figure\n");

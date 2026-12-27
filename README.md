@@ -105,6 +105,19 @@ Arrangements of several kinds of particles are counted one by one and site by si
 | $-\ln$ of the fraction of time a box of 4 + 4 is found unmixed | 4.2603 | $\ln 70$ = 4.2485 | 0.28 % | 0.8 % |
 | Entropy of a mixed box of 32 × 32 sites ($k_B$) | 631.709 | average over all arrangements 631.593 | 0.018 % | 0.3 % |
 
+### Fick's law and random walks
+
+A dye made of independent random walkers on a line of sites, whose crossings are counted ([src/diffusion.c](src/diffusion.c), theory in [docs/theory/08-fick.md](docs/theory/08-fick.md)).
+
+![Dye front after 25, 100 and 400 steps with the error function](docs/theory/figures/dye-front.svg)
+
+| Check (walkers that hop in half of the steps, $D = 1/4$) | Measured | Theory | Relative difference | Tolerance |
+|---|---|---|---|---|
+| $\langle x^2 \rangle$ of 100 000 walkers after 400 steps | 201.76 | $2Dt$ = 200 | 0.88 % | 1.8 % |
+| Crossings per step between two vessels, gradient 50 | 12.482 | $D c_0/L$ = 12.5 | 0.15 % | 0.8 % |
+| Largest deviation of the dye front after 400 steps, over $c_0$ | 0.020 | $\tfrac12\mathrm{erfc}(x/\sqrt{4Dt})$ | — | 0.032 |
+| Dye beyond the starting line after 400 steps, over $c_0$ | 5.6429 | $\sqrt{Dt/\pi}$ = 5.6419 | 0.02 % | 2.3 % |
+
 ## Running
 
 ```sh
@@ -116,10 +129,6 @@ make theory-check  # docs/theory against the code
 ```
 
 Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard library only).
-
-## Planned models
-
-Thermodynamics and statistical mechanics: Fick's law and random walks.
 
 ## License
 

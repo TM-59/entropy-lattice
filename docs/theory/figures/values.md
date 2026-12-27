@@ -277,3 +277,23 @@ Ising: Tc = 2 / ln(1 + sqrt 2) = 2.269185.
 | mixing rise | 3000 sweeps | S / N = 0.64892 (from Fick's law 0.64903, equilibrium 0.64944, ln 2 = 0.69315) |
 | mixing rise | 4000 sweeps | S / N = 0.65029 (from Fick's law 0.64929, equilibrium 0.64944, ln 2 = 0.69315) |
 | mixing rise | 5000 sweeps | S / N = 0.64781 (from Fick's law 0.64931, equilibrium 0.64944, ln 2 = 0.69315) |
+| walk spread | 25 steps | largest difference from theory 0.00149 |
+| walk spread | 100 steps | largest difference from theory 0.00130 |
+| walk spread | 400 steps | largest difference from theory 0.00090 |
+| fick flux | D = 0.250, gradient 10 per site | 2.5345 per step (theory 2.5000) |
+| fick flux | D = 0.250, gradient 20 per site | 4.9766 per step (theory 5.0000) |
+| fick flux | D = 0.250, gradient 30 per site | 7.5396 per step (theory 7.5000) |
+| fick flux | D = 0.250, gradient 40 per site | 9.9440 per step (theory 10.0000) |
+| fick flux | D = 0.250, gradient 50 per site | 12.5744 per step (theory 12.5000) |
+| fick flux | D = 0.125, gradient 10 per site | 1.2459 per step (theory 1.2500) |
+| fick flux | D = 0.125, gradient 20 per site | 2.4797 per step (theory 2.5000) |
+| fick flux | D = 0.125, gradient 30 per site | 3.7400 per step (theory 3.7500) |
+| fick flux | D = 0.125, gradient 40 per site | 5.0482 per step (theory 5.0000) |
+| fick flux | D = 0.125, gradient 50 per site | 6.2513 per step (theory 6.2500) |
+| dye front | 25 steps | largest difference from theory 0.04150 |
+| dye front | 100 steps | largest difference from theory 0.05350 |
+| dye front | 400 steps | largest difference from theory 0.03760 |
+| dye amount | 25 steps | 1.4100 sites (theory 1.4105) |
+| dye amount | 100 steps | 2.8207 sites (theory 2.8209) |
+| dye amount | 225 steps | 4.2293 sites (theory 4.2314) |
+| dye amount | 400 steps | 5.6395 sites (theory 5.6419) |
