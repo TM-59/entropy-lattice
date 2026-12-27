@@ -14,6 +14,7 @@ Why the program is correct, from the repository alone: every law, theorem and nu
 4. [The heat equation](04-heat-equation.md) — decay of sine modes, the explicit scheme and its limit
 5. [Brownian motion and the Einstein relation](05-brownian-motion.md) — the Langevin equation, from ballistic to diffusive motion, diffusion and mobility
 6. [The van der Waals gas and the critical point](06-van-der-waals.md) — isotherms, the critical point, liquid and gas in equilibrium
+7. [The entropy of mixing](07-entropy-of-mixing.md) — counting arrangements, a box mixed by random exchanges
 
 ## How the pieces depend on each other
 
@@ -37,6 +38,7 @@ flowchart TD
     S16["S16 van der Waals equation"] --> S17["S17 critical point"]
     S16 --> S18["S18 coexistence"]
     S17 --> S18
+    S19["S19 entropy of mixing by counting"] --> S20["S20 a box mixed by exchanges"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -61,6 +63,8 @@ flowchart TD
 | S16 | $(p + a/V^2)(V - b) = RT$, ideal when dilute | [6](06-van-der-waals.md) | `figures/vdw-isotherms.svg` | `src/vdw.c#vdw_pressure`, `src/vdw.c#vdw_slope` | `tests/test_vdw.c#test_vdw_isotherm` |
 | S17 | The critical point is $V_c = 3b$, $T_c = 8a/27Rb$, $p_c = a/27b^2$, and all gases agree in its units | [6](06-van-der-waals.md) | `figures/vdw-critical.svg` | `src/vdw.c#vdw_critical` | `tests/test_vdw.c#test_vdw_critical_point`, `tests/test_vdw.c#test_vdw_corresponding_states` |
 | S18 | Liquid and gas coexist at the pressure of equal areas; their density difference vanishes as $4(1 - T/T_c)^{1/2}$ | [6](06-van-der-waals.md) | `figures/vdw-coexistence.svg`, `figures/vdw-density-gap.svg` | `src/vdw.c#vdw_coexistence`, `src/vdw.c#vdw_spinodal` | `tests/test_vdw.c#test_vdw_coexistence_against_published_values`, `tests/test_vdw.c#test_vdw_equal_areas`, `tests/test_vdw.c#test_vdw_density_difference_near_tc` |
+| S19 | Mixing has the entropy $k_B\ln(N!/n_1!\,n_2!\cdots) \to -Nk_B\sum x_i\ln x_i$ | [7](07-entropy-of-mixing.md) | `figures/mixing-composition.svg`, `figures/mixing-finite-size.svg` | `src/mixing.c#mixing_list_states`, `src/mixing.c#mixing_log_binomials`, `src/mixing.c#mixing_log_states`, `src/mixing.c#mixing_entropy` | `tests/test_mixing.c#test_mixing_lists_every_arrangement`, `tests/test_mixing.c#test_mixing_entropy_matches_the_formula`, `tests/test_mixing.c#test_mixing_like_particles_have_no_entropy` |
+| S20 | Random exchanges make all $W$ arrangements equally likely: a box is found unmixed in the fraction $e^{-\Delta S/k_B}$, and its entropy rises to the average over all arrangements | [7](07-entropy-of-mixing.md) | `figures/mixing-rise.svg` | `src/mixing.c#mixing_init`, `src/mixing.c#mixing_sweep`, `src/mixing.c#mixing_box_entropy`, `src/mixing.c#mixing_box_equilibrium` | `tests/test_mixing.c#test_mixing_visits_every_arrangement_equally`, `tests/test_mixing.c#test_mixing_box_reaches_equilibrium` |
 
 ## Checks and tolerances
 
@@ -133,6 +137,16 @@ A rod of 0.5 m with $\alpha = 1.17 \times 10^{-4}$ m²/s.
 | `test_vdw_equal_areas` | sum of the two areas over their total size, Simpson's rule with 20 000 intervals; pressure of both states | $1 \times 10^{-8}$; $1 \times 10^{-10}$ (relative) | error of Simpson's rule; rounding |
 | `test_vdw_density_difference_near_tc` | $(n_l - n_g)/n_c$ over $(1 - T/T_c)^{1/2}$ at $1 - T/T_c = 10^{-4}$ against 4; exponent from $10^{-3}$ and $10^{-4}$ against 1/2; no coexistence above $T_c$ | $1 \times 10^{-3}$ (relative) | the next term is of the relative size $1 - T/T_c$ |
 
+### Entropy of mixing
+
+| Test | What is compared | Tolerance | Why this tolerance |
+|---|---|---|---|
+| `test_mixing_lists_every_arrangement` | 4 + 4, 10 + 10, 3 + 3 + 3, 2 + 3 + 5 and 2 + 2 + 2 + 2 particles: arrangements visited, and those counted site by site, against $N!/\prod n_i!$ | exact; $1 \times 10^{-12}$ (relative) | integers; rounding of the logarithms |
+| `test_mixing_entropy_matches_the_formula` | 1200 particles in the parts 1:1, 1:9, 1:2:7 and 1:1:1:1: counted $\ln W$ against $-N\sum x_i\ln x_i$, and against the same with the correction of S19 | 1 %; $2 \times 10^{-6}$ (relative) | the correction is at most 0.8 %; the next term of Stirling's formula at most $1.2 \times 10^{-6}$ |
+| `test_mixing_like_particles_have_no_entropy` | one kind only: formula and count | exactly 0 | a single arrangement |
+| `test_mixing_visits_every_arrangement_equally` | $10^6$ samples, 16 sweeps apart, of 4 + 4 particles: arrangements seen; $\chi^2$ against equal frequencies; $-\ln$ of the unmixed fraction against $\ln 70$ | 70; below 111.06; 0.8 % | the 99.9 % point of $\chi^2$ with 69 degrees of freedom; 4 standard errors of 0.2 % |
+| `test_mixing_box_reaches_equilibrium` | 32 × 32 sites: entropy at the start; average of 100 samples, 200 sweeps apart, after 2000 sweeps against the average over all arrangements; the bound $N\ln 2$ | exactly 0; 0.3 %; below | 4 standard errors of 0.07 % (32 columns, each spread by about $\sqrt{1/2}$) |
+
 ## Public functions that state no law
 
 These are plumbing; they appear here so that the check can tell "not a law" from "forgotten".
@@ -144,4 +158,5 @@ These are plumbing; they appear here so that the check can tell "not a law" from
 | `src/discs.c#discs_free` | releases the arrays of the gas |
 | `src/heat.c#heat_init`, `src/heat.c#heat_free` | allocate a rod at zero, release it |
 | `src/rng.c#rng_uniform` | the SplitMix64 generator for the models after the first, uniform on $[0, 1)$ |
+| `src/mixing.c#mixing_free` | releases the box |
 | `src/svg.c#svg_plot` | writes the line and point charts of this handbook (`make theory-figs`) |
