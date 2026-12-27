@@ -7,4 +7,7 @@
 /* Uniform on [0, 1); advances the state, which may start at any value. */
 double rng_uniform(uint64_t *state);
 
+/* Standard normal, by the Box-Muller transform. */
+double rng_normal(uint64_t *state);
+
 #endif

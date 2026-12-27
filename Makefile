@@ -4,7 +4,7 @@ LDLIBS  += -lm
 PYTHON  ?= python3
 
 # Each model is src/<model>.c with tests/test_<model>.c.
-MODELS  := ising discs carnot heat
+MODELS  := ising discs carnot heat brownian
 SRC     := $(MODELS:%=src/%.c) src/rng.c
 TESTS   := $(MODELS:%=test_%)
 HEADERS := $(wildcard src/*.h)
