@@ -15,6 +15,7 @@ Why the program is correct, from the repository alone: every law, theorem and nu
 5. [Brownian motion and the Einstein relation](05-brownian-motion.md) — the Langevin equation, from ballistic to diffusive motion, diffusion and mobility
 6. [The van der Waals gas and the critical point](06-van-der-waals.md) — isotherms, the critical point, liquid and gas in equilibrium
 7. [The entropy of mixing](07-entropy-of-mixing.md) — counting arrangements, a box mixed by random exchanges
+8. [Fick's law and random walks](08-fick.md) — the spreading of a random walk, the flux along a gradient, a dye front
 
 ## How the pieces depend on each other
 
@@ -39,6 +40,10 @@ flowchart TD
     S16 --> S18["S18 coexistence"]
     S17 --> S18
     S19["S19 entropy of mixing by counting"] --> S20["S20 a box mixed by exchanges"]
+    S21["S21 random walk"] --> S22["S22 Fick's first law"]
+    S21 --> S23["S23 dye front"]
+    S22 --> S23
+    S22 --> S20
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -65,6 +70,9 @@ flowchart TD
 | S18 | Liquid and gas coexist at the pressure of equal areas; their density difference vanishes as $4(1 - T/T_c)^{1/2}$ | [6](06-van-der-waals.md) | `figures/vdw-coexistence.svg`, `figures/vdw-density-gap.svg` | `src/vdw.c#vdw_coexistence`, `src/vdw.c#vdw_spinodal` | `tests/test_vdw.c#test_vdw_coexistence_against_published_values`, `tests/test_vdw.c#test_vdw_equal_areas`, `tests/test_vdw.c#test_vdw_density_difference_near_tc` |
 | S19 | Mixing has the entropy $k_B\ln(N!/n_1!\,n_2!\cdots) \to -Nk_B\sum x_i\ln x_i$ | [7](07-entropy-of-mixing.md) | `figures/mixing-composition.svg`, `figures/mixing-finite-size.svg` | `src/mixing.c#mixing_list_states`, `src/mixing.c#mixing_log_binomials`, `src/mixing.c#mixing_log_states`, `src/mixing.c#mixing_entropy` | `tests/test_mixing.c#test_mixing_lists_every_arrangement`, `tests/test_mixing.c#test_mixing_entropy_matches_the_formula`, `tests/test_mixing.c#test_mixing_like_particles_have_no_entropy` |
 | S20 | Random exchanges make all $W$ arrangements equally likely: a box is found unmixed in the fraction $e^{-\Delta S/k_B}$, and its entropy rises to the average over all arrangements | [7](07-entropy-of-mixing.md) | `figures/mixing-rise.svg` | `src/mixing.c#mixing_init`, `src/mixing.c#mixing_sweep`, `src/mixing.c#mixing_box_entropy`, `src/mixing.c#mixing_box_equilibrium` | `tests/test_mixing.c#test_mixing_visits_every_arrangement_equally`, `tests/test_mixing.c#test_mixing_box_reaches_equilibrium` |
+| S21 | A random walk has $\langle x^2 \rangle = 2Dt$ with $D = pa^2/2\Delta t$ and ends in a normal distribution | [8](08-fick.md) | `figures/walk-spread.svg` | `src/diffusion.c#dye_step`, `src/diffusion.c#dye_diffusion`, `src/diffusion.c#dye_point_source` | `tests/test_diffusion.c#test_walk_spreads_as_2dt`, `tests/test_diffusion.c#test_walk_ends_in_a_normal_distribution` |
+| S22 | Fick's first law $J = -D\,\partial_x c$ | [8](08-fick.md) | `figures/fick-flux.svg` | `src/diffusion.c#dye_step`, `src/diffusion.c#dye_hold` | `tests/test_diffusion.c#test_fick_flux_is_d_times_the_gradient` |
+| S23 | A dye front spreads as $\tfrac12\mathrm{erfc}(x/\sqrt{4Dt})$, and $\sqrt{Dt/\pi}$ of it crosses the start | [8](08-fick.md) | `figures/dye-front.svg`, `figures/dye-amount.svg` | `src/diffusion.c#dye_front`, `src/diffusion.c#dye_front_amount`, `src/diffusion.c#dye_step` | `tests/test_diffusion.c#test_dye_front_matches_the_error_function`, `tests/test_diffusion.c#test_dye_solutions_obey_fick` |
 
 ## Checks and tolerances
 
@@ -147,6 +155,18 @@ A rod of 0.5 m with $\alpha = 1.17 \times 10^{-4}$ m²/s.
 | `test_mixing_visits_every_arrangement_equally` | $10^6$ samples, 16 sweeps apart, of 4 + 4 particles: arrangements seen; $\chi^2$ against equal frequencies; $-\ln$ of the unmixed fraction against $\ln 70$ | 70; below 111.06; 0.8 % | the 99.9 % point of $\chi^2$ with 69 degrees of freedom; 4 standard errors of 0.2 % |
 | `test_mixing_box_reaches_equilibrium` | 32 × 32 sites: entropy at the start; average of 100 samples, 200 sweeps apart, after 2000 sweeps against the average over all arrangements; the bound $N\ln 2$ | exactly 0; 0.3 %; below | 4 standard errors of 0.07 % (32 columns, each spread by about $\sqrt{1/2}$) |
 
+### Fick's law and random walks
+
+Independent walkers with fixed seeds. The statistical tolerances are 4 standard errors, rounded up.
+
+| Test | What is compared | Tolerance | Why this tolerance |
+|---|---|---|---|
+| `test_walk_spreads_as_2dt` | 100 000 walkers, 400 steps, $p = 1/2$ and 1: $\langle x^2 \rangle$ against $2Dt$; $\langle x^4 \rangle/\langle x^2 \rangle^2$ against 3 | 1.8 %; 2.1 % | standard errors 0.45 % and 0.52 %; the walk itself is off by at most 0.17 % in the fourth moment |
+| `test_walk_ends_in_a_normal_distribution` | $\chi^2$ of the counts at 81 sites and in two tails against the normal density | below 127.32 | the 99.9 % point of $\chi^2$ with 82 degrees of freedom |
+| `test_fick_flux_is_d_times_the_gradient` | 20 sites, $c_0 = 1000$, 20 000 steps, $p = 1/2$ and $1/4$: crossings per step against $Dc_0/L$; largest deviation of the mean profile from a straight line | 0.8 % and 1.15 %; 0.012 and 0.017 $c_0$ | 250 000 and 125 000 crossings; the profile is renewed in about 160 and 320 steps |
+| `test_dye_front_matches_the_error_function` | $c_0 = 4000$, after 100 and 400 steps: largest deviation at a site from the error function; amount beyond $x = 0$ against $\sqrt{Dt/\pi}$; ratio of the two amounts against 2 | 0.032 $c_0$; 3.2 % and 2.3 %; 4 % | standard errors 0.0079 $c_0$ at $c = c_0/2$; 0.79 % and 0.56 %; 0.97 % |
+| `test_dye_solutions_obey_fick` | $\partial_t c$ against $D\,\partial_x^2 c$ and $-\partial_x c$ against the point source, by difference quotients | $1 \times 10^{-6}$ (relative) | the error of the quotients, about $h^2 = 10^{-6}$ times a factor below 1 |
+
 ## Public functions that state no law
 
 These are plumbing; they appear here so that the check can tell "not a law" from "forgotten".
@@ -159,4 +179,5 @@ These are plumbing; they appear here so that the check can tell "not a law" from
 | `src/heat.c#heat_init`, `src/heat.c#heat_free` | allocate a rod at zero, release it |
 | `src/rng.c#rng_uniform` | the SplitMix64 generator for the models after the first, uniform on $[0, 1)$ |
 | `src/mixing.c#mixing_free` | releases the box |
+| `src/diffusion.c#dye_init`, `src/diffusion.c#dye_free` | allocate an empty line of sites, release it |
 | `src/svg.c#svg_plot` | writes the line and point charts of this handbook (`make theory-figs`) |
