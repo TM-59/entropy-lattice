@@ -1,6 +1,6 @@
 # entropy-lattice
 
-Thermodynamics and statistical mechanics in C11: an Ising lattice, a hard-disc gas, a Carnot engine and diffusion, each checked against theory.
+Thermodynamics and statistical mechanics in C11: an Ising lattice, a hard-disc gas, a Carnot engine, diffusion and mixing, each checked against theory.
 
 Plain C11 with only `libm`. Every model is checked against theory: each law or equation the code relies on is stated in the theory handbook ([docs/theory](docs/theory/README.md)) with a figure, the function that implements it and the test that checks it.
 
@@ -92,6 +92,19 @@ Isotherms of a gas with attraction $a$ and excluded volume $b$; the critical poi
 | Volume of the gas at $0.9\,T_c$ over $V_c$ | 2.34884 | 2.349 (Johnston 2014) | $6.7 \times 10^{-5}$ | $4 \times 10^{-4}$ |
 | $(n_l - n_g)/n_c$ over $(1 - T/T_c)^{1/2}$ at $1 - T/T_c = 10^{-4}$ | 3.99990 | 4 | $2.6 \times 10^{-5}$ | $1 \times 10^{-3}$ |
 
+### Entropy of mixing
+
+Arrangements of several kinds of particles are counted one by one and site by site, and a box of two kinds is mixed by random exchanges of neighbours ([src/mixing.c](src/mixing.c), theory in [docs/theory/07-entropy-of-mixing.md](docs/theory/07-entropy-of-mixing.md)).
+
+![Entropy of mixing counted on 10, 40 and 1000 sites with the formula](docs/theory/figures/mixing-composition.svg)
+
+| Check | Measured | Theory | Relative difference | Tolerance |
+|---|---|---|---|---|
+| Entropy of 600 + 600 particles by counting ($k_B$) | 828.0056 | $-N\sum x_i\ln x_i$ = 831.7766 | 0.45 % | 1 % |
+| The same with the first correction for finite $N$ | 828.0056 | 828.0058 | $2.5 \times 10^{-7}$ | $2 \times 10^{-6}$ |
+| $-\ln$ of the fraction of time a box of 4 + 4 is found unmixed | 4.2603 | $\ln 70$ = 4.2485 | 0.28 % | 0.8 % |
+| Entropy of a mixed box of 32 × 32 sites ($k_B$) | 631.709 | average over all arrangements 631.593 | 0.018 % | 0.3 % |
+
 ## Running
 
 ```sh
@@ -106,7 +119,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Thermodynamics and statistical mechanics: entropy of mixing and Fick's law.
+Thermodynamics and statistical mechanics: Fick's law and random walks.
 
 ## License
 

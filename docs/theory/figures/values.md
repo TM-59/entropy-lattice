@@ -250,3 +250,30 @@ Ising: Tc = 2 / ln(1 + sqrt 2) = 2.269185.
 | vdw density gap | 1 - T / Tc = 1.585e-02 | (nl - ng) / nc = 0.501490, over the square root 3.98348 |
 | vdw density gap | 1 - T / Tc = 3.981e-02 | (nl - ng) / nc = 0.789795, over the square root 3.95835 |
 | vdw density gap | 1 - T / Tc = 1.000e-01 | (nl - ng) / nc = 1.231529, over the square root 3.89444 |
+| mixing composition | 10 sites, x = 0.5 | ln W / N = 0.552943 (ln 2 = 0.693147) |
+| mixing composition | 40 sites, x = 0.5 | ln W / N = 0.641235 (ln 2 = 0.693147) |
+| mixing composition | 1000 sites, x = 0.5 | ln W / N = 0.689467 (ln 2 = 0.693147) |
+| mixing finite size | 2 kinds, N = 6 | ln W = 2.9957, formula 4.1589, short by 27.968 % |
+| mixing finite size | 2 kinds, N = 12 | ln W = 6.8287, formula 8.3178, short by 17.902 % |
+| mixing finite size | 2 kinds, N = 24 | ln W = 14.8103, formula 16.6355, short by 10.972 % |
+| mixing finite size | 2 kinds, N = 48 | ln W = 31.1045, formula 33.2711, short by 6.512 % |
+| mixing finite size | 2 kinds, N = 96 | ln W = 64.0316, formula 66.5421, short by 3.773 % |
+| mixing finite size | 2 kinds, N = 192 | ln W = 130.2284, formula 133.0843, short by 2.146 % |
+| mixing finite size | 2 kinds, N = 384 | ln W = 262.9668, formula 266.1685, short by 1.203 % |
+| mixing finite size | 2 kinds, N = 768 | ln W = 528.7890, formula 532.3370, short by 0.666 % |
+| mixing finite size | 2 kinds, N = 1536 | ln W = 1060.7796, formula 1064.6741, short by 0.366 % |
+| mixing finite size | 3 kinds, N = 9 | ln W = 7.4265, formula 9.8875, short by 24.890 % |
+| mixing finite size | 3 kinds, N = 18 | ln W = 16.6577, formula 19.7750, short by 15.764 % |
+| mixing finite size | 3 kinds, N = 36 | ln W = 35.7581, formula 39.5500, short by 9.588 % |
+| mixing finite size | 3 kinds, N = 72 | ln W = 74.6242, formula 79.1001, short by 5.659 % |
+| mixing finite size | 3 kinds, N = 144 | ln W = 153.0358, formula 158.2002, short by 3.264 % |
+| mixing finite size | 3 kinds, N = 288 | ln W = 310.5451, formula 316.4003, short by 1.851 % |
+| mixing finite size | 3 kinds, N = 576 | ln W = 626.2535, formula 632.8007, short by 1.035 % |
+| mixing finite size | 3 kinds, N = 1152 | ln W = 1258.3616, formula 1265.6014, short by 0.572 % |
+| mixing finite size | 3 kinds, N = 2304 | ln W = 2523.2701, formula 2531.2027, short by 0.313 % |
+| mixing rise | 0 sweeps | S / N = 0.00000 (from Fick's law 0.00000, equilibrium 0.64944, ln 2 = 0.69315) |
+| mixing rise | 1000 sweeps | S / N = 0.61154 (from Fick's law 0.61281, equilibrium 0.64944, ln 2 = 0.69315) |
+| mixing rise | 2000 sweeps | S / N = 0.64490 (from Fick's law 0.64609, equilibrium 0.64944, ln 2 = 0.69315) |
+| mixing rise | 3000 sweeps | S / N = 0.64892 (from Fick's law 0.64903, equilibrium 0.64944, ln 2 = 0.69315) |
+| mixing rise | 4000 sweeps | S / N = 0.65029 (from Fick's law 0.64929, equilibrium 0.64944, ln 2 = 0.69315) |
+| mixing rise | 5000 sweeps | S / N = 0.64781 (from Fick's law 0.64931, equilibrium 0.64944, ln 2 = 0.69315) |

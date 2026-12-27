@@ -42,11 +42,11 @@ starts at zero and rises to the average over all arrangements, just below $N k_B
 
 ![Entropy of a box while it mixes](figures/mixing-rise.svg)
 
-*Figure: $S/N$ of one box of 64 × 64 sites (dots), the same from the composition that Fick's law gives with the diffusion coefficient 1/2 (line), and the average over all arrangements (dashes at the right end of the line).*
+*Figure: $S/N$ of one box of 64 × 64 sites (dots), the same from the composition that Fick's law gives with the diffusion coefficient 1/2 (line), and the average over all arrangements (level line).*
 
 **Assumptions and where they break.** The exchange must reach every arrangement and be as likely as its reverse. $S$ is defined by the columns the observer distinguishes: the exchanges themselves can be reversed, and a small box does return to the unmixed state. For 70 arrangements that happens in one sample of 70; for the box in the figure in one of about $e^{2800}$.
 
-**Derivation.** An exchange and its reverse have the same probability, so the uniform distribution is stationary (detailed balance), and it is the only one because exchanges of neighbours connect all arrangements. The composition of a column of a random arrangement has the hypergeometric probability $\binom{m}{a}\binom{N - m}{n_1 - a}/\binom{N}{n_1}$, which gives the average of $S$. Each site exchanges with its left and its right neighbour once in two sweeps on average, a random walk with $D = 1/2$ in sites² per sweep (Kawasaki 1966).
+**Derivation.** An exchange and its reverse have the same probability, so the uniform distribution is stationary (detailed balance), and it is the only one because exchanges of neighbours connect all arrangements. The composition of a column of a random arrangement has the hypergeometric probability $\binom{m}{a}\binom{N - m}{n_1 - a}/\binom{N}{n_1}$, which gives the average of $S$. Each pair of neighbours is exchanged once in two sweeps on average, so a particle performs a random walk with $D = 1/2$ in sites² per sweep (Kawasaki 1966).
 
 **Code.** In `src/mixing.c`, `mixing_init` sets up the unmixed box, `mixing_sweep` performs the exchanges, `mixing_box_entropy` evaluates $S$ and `mixing_box_equilibrium` its average.
 
