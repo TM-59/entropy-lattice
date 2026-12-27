@@ -65,6 +65,19 @@ A rod with its ends kept at zero, stepped explicitly on a grid ([src/heat.c](src
 | Order in the grid spacing | 2.0012 | 2 | 0.06 % | 2 % |
 | Mode 19 of 20 intervals after 10 steps, $r = 0.4$ | 0.005124235 | $(1 - 4r\sin^2(19\pi/40))^{10}$ | $2.9 \times 10^{-15}$ | $1 \times 10^{-10}$ |
 
+### Brownian motion and the Einstein relation
+
+Spheres in water pushed about by thermal noise, stepped with the exact distribution of the Langevin equation ([src/brownian.c](src/brownian.c), theory in [docs/theory/05-brownian-motion.md](docs/theory/05-brownian-motion.md)).
+
+![Mean-square displacement from free flight to diffusion](docs/theory/figures/brownian-msd.svg)
+
+| Check (100 000 spheres of 1 µm diameter, 25 °C) | Measured | Theory | Relative difference | Tolerance |
+|---|---|---|---|---|
+| Late slope of $\langle x^2 \rangle$ (m²/s) | $9.876 \times 10^{-13}$ | $2D = 2k_BT/6\pi\eta a = 9.815 \times 10^{-13}$ | 0.62 % | 2.2 % |
+| $D/\mu$ with the mobility $\mu$ measured under a force (J) | $4.133 \times 10^{-21}$ | $k_BT = 4.116 \times 10^{-21}$ | 0.41 % | 2.2 % |
+| Mobility (s/kg) | $1.19210 \times 10^{8}$ | $1/6\pi\eta a = 1.19217 \times 10^{8}$ | 0.006 % | 0.1 % |
+| $\langle v^2 \rangle$ (m²/s²) | $7.484 \times 10^{-6}$ | $k_BT/m = 7.487 \times 10^{-6}$ | 0.05 % | 2 % |
+
 ## Running
 
 ```sh
@@ -79,7 +92,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Thermodynamics and statistical mechanics: Brownian motion, van der Waals gas, entropy of mixing and Fick's law.
+Thermodynamics and statistical mechanics: van der Waals gas, entropy of mixing and Fick's law.
 
 ## License
 

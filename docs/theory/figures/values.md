@@ -194,3 +194,30 @@ Ising: Tc = 2 / ln(1 + sqrt 2) = 2.269185.
 | heat convergence | 160 intervals | relative error 1.585e-05 |
 | heat stability | r = 0.51, 60 steps | amplitude 5.075065 (|g|^j = 5.075065) |
 | heat stability | r = 0.49, 60 steps | amplitude 0.040430 (|g|^j = 0.040430) |
+| brownian velocity | sphere of 1 um in water | tau = 6.5543e-08 s, D = 4.9075e-13 m^2/s |
+| brownian velocity | t = 0 tau | correlation 1.0051 (theory 1.0000) |
+| brownian velocity | t = 1 tau | correlation 0.3708 (theory 0.3679) |
+| brownian velocity | t = 2 tau | correlation 0.1353 (theory 0.1353) |
+| brownian velocity | t = 3 tau | correlation 0.0470 (theory 0.0498) |
+| brownian velocity | t = 4 tau | correlation 0.0166 (theory 0.0183) |
+| brownian velocity | t = 5 tau | correlation 0.0048 (theory 0.0067) |
+| brownian msd | t = 0.05 tau | <x^2> = 7.8703e-23 m^2 (theory 7.9089e-23, 2 D t = 3.2165e-21) |
+| brownian msd | t = 0.10 tau | <x^2> = 3.0960e-22 m^2 (theory 3.1119e-22, 2 D t = 6.4330e-21) |
+| brownian msd | t = 0.20 tau | <x^2> = 1.1980e-21 m^2 (theory 1.2049e-21, 2 D t = 1.2866e-20) |
+| brownian msd | t = 0.40 tau | <x^2> = 4.5061e-21 m^2 (theory 4.5237e-21, 2 D t = 2.5732e-20) |
+| brownian msd | t = 0.80 tau | <x^2> = 1.5984e-20 m^2 (theory 1.6039e-20, 2 D t = 5.1464e-20) |
+| brownian msd | t = 1.60 tau | <x^2> = 5.1332e-20 m^2 (theory 5.1586e-20, 2 D t = 1.0293e-19) |
+| brownian msd | t = 3.20 tau | <x^2> = 1.4411e-19 m^2 (theory 1.4415e-19, 2 D t = 2.0586e-19) |
+| brownian msd | t = 6.40 tau | <x^2> = 3.4876e-19 m^2 (theory 3.4749e-19, 2 D t = 4.1171e-19) |
+| brownian msd | t = 12.80 tau | <x^2> = 7.5792e-19 m^2 (theory 7.5909e-19, 2 D t = 8.2342e-19) |
+| brownian msd | t = 25.60 tau | <x^2> = 1.5841e-18 m^2 (theory 1.5825e-18, 2 D t = 1.6468e-18) |
+| brownian msd | t = 51.20 tau | <x^2> = 3.2357e-18 m^2 (theory 3.2294e-18, 2 D t = 3.2937e-18) |
+| brownian msd | t = 102.40 tau | <x^2> = 6.5349e-18 m^2 (theory 6.5231e-18, 2 D t = 6.5874e-18) |
+| brownian msd | t = 204.80 tau | <x^2> = 1.3113e-17 m^2 (theory 1.3110e-17, 2 D t = 1.3175e-17) |
+| brownian msd | t = 409.60 tau | <x^2> = 2.6112e-17 m^2 (theory 2.6285e-17, 2 D t = 2.6350e-17) |
+| brownian paths | t = 400 tau = 2.622e-05 s | sqrt(2 D t) = 5.073 nm |
+| brownian radius | a = 0.100 um | D = 2.4667 um^2/s (theory 2.4537) |
+| brownian radius | a = 0.125 um | D = 1.9443 um^2/s (theory 1.9630) |
+| brownian radius | a = 0.200 um | D = 1.2099 um^2/s (theory 1.2269) |
+| brownian radius | a = 0.300 um | D = 0.8176 um^2/s (theory 0.8179) |
+| brownian radius | a = 0.500 um | D = 0.4904 um^2/s (theory 0.4907) |
