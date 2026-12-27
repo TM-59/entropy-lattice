@@ -65,13 +65,40 @@ A rod with its ends kept at zero, stepped explicitly on a grid ([src/heat.c](src
 | Order in the grid spacing | 2.0012 | 2 | 0.06 % | 2 % |
 | Mode 19 of 20 intervals after 10 steps, $r = 0.4$ | 0.005124235 | $(1 - 4r\sin^2(19\pi/40))^{10}$ | $2.9 \times 10^{-15}$ | $1 \times 10^{-10}$ |
 
+### Brownian motion and the Einstein relation
+
+Spheres in water pushed about by thermal noise, stepped with the exact distribution of the Langevin equation ([src/brownian.c](src/brownian.c), theory in [docs/theory/05-brownian-motion.md](docs/theory/05-brownian-motion.md)).
+
+![Mean-square displacement from free flight to diffusion](docs/theory/figures/brownian-msd.svg)
+
+| Check (100 000 spheres of 1 µm diameter, 25 °C) | Measured | Theory | Relative difference | Tolerance |
+|---|---|---|---|---|
+| Late slope of $\langle x^2 \rangle$ (m²/s) | $9.876 \times 10^{-13}$ | $2D = 2k_BT/6\pi\eta a = 9.815 \times 10^{-13}$ | 0.62 % | 2.2 % |
+| $D/\mu$ with the mobility $\mu$ measured under a force (J) | $4.133 \times 10^{-21}$ | $k_BT = 4.116 \times 10^{-21}$ | 0.41 % | 2.2 % |
+| Mobility (s/kg) | $1.19210 \times 10^{8}$ | $1/6\pi\eta a = 1.19217 \times 10^{8}$ | 0.006 % | 0.1 % |
+| $\langle v^2 \rangle$ (m²/s²) | $7.484 \times 10^{-6}$ | $k_BT/m = 7.487 \times 10^{-6}$ | 0.05 % | 2 % |
+
+### Van der Waals gas and the critical point
+
+Isotherms of a gas with attraction $a$ and excluded volume $b$; the critical point is searched on them, and liquid and gas are found by equal areas ([src/vdw.c](src/vdw.c), theory in [docs/theory/06-van-der-waals.md](docs/theory/06-van-der-waals.md)).
+
+![Van der Waals isotherms of carbon dioxide with the critical point](docs/theory/figures/vdw-isotherms.svg)
+
+| Check ($a = 0.3657$ Pa m⁶/mol², $b = 4.284 \times 10^{-5}$ m³/mol) | Measured | Theory | Relative difference | Tolerance |
+|---|---|---|---|---|
+| Critical temperature (K) | 304.205832 | $8a/27Rb$ = 304.205832 | below $10^{-15}$ | $1 \times 10^{-10}$ |
+| Critical pressure (Pa) | 7380100.43 | $a/27b^2$ = 7380100.43 | below $10^{-15}$ | $1 \times 10^{-10}$ |
+| Coexistence pressure at $0.9\,T_c$ over $p_c$ | 0.646998 | 0.6470 (Johnston 2014) | $2.6 \times 10^{-6}$ | $4 \times 10^{-4}$ |
+| Volume of the gas at $0.9\,T_c$ over $V_c$ | 2.34884 | 2.349 (Johnston 2014) | $6.7 \times 10^{-5}$ | $4 \times 10^{-4}$ |
+| $(n_l - n_g)/n_c$ over $(1 - T/T_c)^{1/2}$ at $1 - T/T_c = 10^{-4}$ | 3.99990 | 4 | $2.6 \times 10^{-5}$ | $1 \times 10^{-3}$ |
+
 ## Running
 
 ```sh
 make            # build the tests and the figure generator
-make test       # the models against theory (about 30 s)
+make test       # the models against theory (about 1 min)
 make check      # build, tests and the theory handbook check
-make theory-figs   # regenerate docs/theory/figures and values.md (about 1 min)
+make theory-figs   # regenerate docs/theory/figures and values.md (about 2 min)
 make theory-check  # docs/theory against the code
 ```
 
@@ -79,7 +106,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Thermodynamics and statistical mechanics: Brownian motion, van der Waals gas, entropy of mixing and Fick's law.
+Thermodynamics and statistical mechanics: entropy of mixing and Fick's law.
 
 ## License
 

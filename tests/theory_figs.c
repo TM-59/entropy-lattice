@@ -229,7 +229,8 @@ int main(int argc, char **argv)
                     "| Figure | Point | Value |\n|---|---|---|\n",
             ising_critical_temperature());
     int rc = snapshots() | acceptance() | energy() | magnetisation() | binder() | specific_heat() |
-             figs_discs() | figs_carnot() | figs_heat();
+             figs_discs() | figs_carnot() | figs_heat() | figs_brownian() |
+             figs_vdw();
     fclose(values);
     if (rc != 0) {
         fprintf(stderr, "theory_figs: could not write a figure\n");

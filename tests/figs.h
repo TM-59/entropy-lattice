@@ -14,5 +14,7 @@ const char *fig_path(const char *name);
 int figs_discs(void);
 int figs_carnot(void);
 int figs_heat(void);
+int figs_brownian(void);
+int figs_vdw(void);
 
 #endif
