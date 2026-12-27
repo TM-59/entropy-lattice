@@ -228,7 +228,8 @@ int main(int argc, char **argv)
                     "do not edit by hand.\n\nIsing: Tc = 2 / ln(1 + sqrt 2) = %.6f.\n\n"
                     "| Figure | Point | Value |\n|---|---|---|\n",
             ising_critical_temperature());
-    int rc = snapshots() | acceptance() | energy() | magnetisation() | binder() | specific_heat();
+    int rc = snapshots() | acceptance() | energy() | magnetisation() | binder() | specific_heat() |
+             figs_discs();
     fclose(values);
     if (rc != 0) {
         fprintf(stderr, "theory_figs: could not write a figure\n");

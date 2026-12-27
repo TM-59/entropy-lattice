@@ -117,3 +117,41 @@ Ising: Tc = 2 / ln(1 + sqrt 2) = 2.269185.
 | specific heat | T = 2.95 | 16 x 16 0.4290, 32 x 32 0.4251 |
 | specific heat | T = 3.00 | 16 x 16 0.4056, 32 x 32 0.4031 |
 | specific heat | largest sampled | 16 x 16 at T = 2.30, 32 x 32 at T = 2.30 |
+| discs box | 4000 collisions | energy 400.000000000001 (start 400) |
+| discs speeds | 0.00 <= v < 0.25 | 651 of 20000 (theory 615.3) |
+| discs speeds | 0.25 <= v < 0.50 | 1766 of 20000 (theory 1734.7) |
+| discs speeds | 0.50 <= v < 0.75 | 2491 of 20000 (theory 2553.1) |
+| discs speeds | 0.75 <= v < 1.00 | 2958 of 20000 (theory 2966.2) |
+| discs speeds | 1.00 <= v < 1.25 | 2969 of 20000 (theory 2973.9) |
+| discs speeds | 1.25 <= v < 1.50 | 2678 of 20000 (theory 2663.6) |
+| discs speeds | 1.50 <= v < 1.75 | 2115 of 20000 (theory 2167.7) |
+| discs speeds | 1.75 <= v < 2.00 | 1633 of 20000 (theory 1618.6) |
+| discs speeds | 2.00 <= v < 2.25 | 1135 of 20000 (theory 1115.5) |
+| discs speeds | 2.25 <= v < 2.50 | 733 of 20000 (theory 712.5) |
+| discs speeds | 2.50 <= v < 2.75 | 428 of 20000 (theory 422.9) |
+| discs speeds | 2.75 <= v < 3.00 | 242 of 20000 (theory 233.7) |
+| discs speeds | 3.00 <= v < 3.25 | 106 of 20000 (theory 120.5) |
+| discs speeds | 3.25 <= v < 3.50 | 57 of 20000 (theory 58.0) |
+| discs speeds | 3.50 <= v < 3.75 | 25 of 20000 (theory 26.1) |
+| discs speeds | 3.75 <= v < 4.00 | 9 of 20000 (theory 11.0) |
+| discs speeds | 4.00 <= v < 4.25 | 2 of 20000 (theory 4.3) |
+| discs speeds | 4.25 <= v < 4.50 | 0 of 20000 (theory 1.6) |
+| discs speeds | 4.50 <= v < 4.75 | 0 of 20000 (theory 0.5) |
+| discs speeds | 4.75 <= v < 5.00 | 1 of 20000 (theory 0.2) |
+| discs speeds | 20 bins of equal probability | chi-squared 23.54 (19 degrees of freedom, 99.9 % point 43.82) |
+| discs relaxation | 0 collisions per disc | <v^4> / <v^2>^2 = 1.0000 (relaxed 1.9950) |
+| discs relaxation | 2 collisions per disc | <v^4> / <v^2>^2 = 1.4742 (relaxed 1.9950) |
+| discs relaxation | 4 collisions per disc | <v^4> / <v^2>^2 = 1.7258 (relaxed 1.9950) |
+| discs relaxation | 6 collisions per disc | <v^4> / <v^2>^2 = 1.8771 (relaxed 1.9950) |
+| discs relaxation | 8 collisions per disc | <v^4> / <v^2>^2 = 1.9223 (relaxed 1.9950) |
+| discs relaxation | 10 collisions per disc | <v^4> / <v^2>^2 = 1.9818 (relaxed 1.9950) |
+| discs relaxation | 12 collisions per disc | <v^4> / <v^2>^2 = 2.0000 (relaxed 1.9950) |
+| discs relaxation | 14 collisions per disc | <v^4> / <v^2>^2 = 2.0124 (relaxed 1.9950) |
+| discs relaxation | 16 collisions per disc | <v^4> / <v^2>^2 = 1.9702 (relaxed 1.9950) |
+| discs pressure | eta = 0.0101 | pA / NT = 1.0206 (1 + 2 eta = 1.0202, Henderson 1.0206) |
+| discs pressure | eta = 0.0255 | pA / NT = 1.0525 (1 + 2 eta = 1.0509, Henderson 1.0530) |
+| discs pressure | eta = 0.0513 | pA / NT = 1.1089 (1 + 2 eta = 1.1026, Henderson 1.1114) |
+| discs pressure | eta = 0.1037 | pA / NT = 1.2369 (1 + 2 eta = 1.2073, Henderson 1.2464) |
+| discs pressure | eta = 0.1568 | pA / NT = 1.3913 (1 + 2 eta = 1.3136, Henderson 1.4107) |
+| discs pressure | eta = 0.2105 | pA / NT = 1.5807 (1 + 2 eta = 1.4210, Henderson 1.6132) |
+| discs pressure | eta = 0.2647 | pA / NT = 1.8077 (1 + 2 eta = 1.5294, Henderson 1.8659) |

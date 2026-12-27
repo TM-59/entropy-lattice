@@ -26,6 +26,19 @@ What `make test` compares with theory (measured on the current code):
 
 The specific-heat peak of a finite lattice sits above $T_c$ by an amount that shrinks as $1/L$; the figure in the handbook shows it moving towards $T_c$ from 16 × 16 to 32 × 32.
 
+### Hard-disc gas and the Maxwell–Boltzmann distribution
+
+400 hard discs in a box, all started with the same speed and moved exactly from collision to collision ([src/discs.c](src/discs.c), theory in [docs/theory/02-maxwell-boltzmann.md](docs/theory/02-maxwell-boltzmann.md)).
+
+![Speed histogram of the relaxed gas on the Maxwell-Boltzmann density](docs/theory/figures/discs-speeds.svg)
+
+| Check (400 discs covering 1 % of the box, $T = E/N = 1$) | Measured | Theory | Difference | Tolerance |
+|---|---|---|---|---|
+| $\chi^2$ of 20 000 speeds in 20 equiprobable bins (7600 for the 400 speeds at the start) | 17.3 | 19 on average | — | below 43.82, the 99.9 % point |
+| $\langle v^4 \rangle / \langle v^2 \rangle^2$ | 2.0045 | $2N/(N + 1) = 1.9950$ | 0.48 % | 3 % |
+| Pressure on the walls, $pA/NT$ | 1.0203 | $1 + 2\eta = 1.02$ | 0.03 % | 3 % |
+| Change of the energy over 40 000 collisions | $2.8 \times 10^{-16}$ | constant | — | $1 \times 10^{-10}$ |
+
 ## Running
 
 ```sh
@@ -40,7 +53,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Thermodynamics and statistical mechanics: Maxwell–Boltzmann gas, Carnot cycle, heat equation, Brownian motion, van der Waals gas, entropy of mixing and Fick's law.
+Thermodynamics and statistical mechanics: Carnot cycle, heat equation, Brownian motion, van der Waals gas, entropy of mixing and Fick's law.
 
 ## License
 

@@ -24,7 +24,7 @@ if $b < 0$ and the root is real. They then exchange the components of their velo
 
 ## S07 — Speeds relax to the Maxwell–Boltzmann distribution
 
-**Statement.** Whatever the initial velocities, after a few collisions per disc the speeds follow
+**Statement.** Whatever the initial velocities, collisions carry the speeds to the distribution
 
 $$f(v) = \frac{v}{T}\, e^{-v^2 / 2T}, \qquad F(v) = 1 - e^{-v^2 / 2T}, \qquad T = \frac{E}{N} .$$
 
@@ -34,7 +34,7 @@ $$f(v) = \frac{v}{T}\, e^{-v^2 / 2T}, \qquad F(v) = 1 - e^{-v^2 / 2T}, \qquad T 
 
 ![Relaxation of the fourth moment](figures/discs-relaxation.svg)
 
-*Figure: $\langle v^4 \rangle / \langle v^2 \rangle^2$ against the number of collisions per disc, averaged over 20 gases. It rises from 1 (equal speeds) to $2N/(N + 1)$ (line).*
+*Figure: $\langle v^4 \rangle / \langle v^2 \rangle^2$ against the number of collisions per disc, averaged over 20 gases. It rises from 1 (equal speeds) to $2N/(N + 1)$ (line) within some ten collisions per disc.*
 
 **Assumptions and where they break.** The gas explores its energy surface evenly. With a finite number of discs at fixed total energy the exact law of one disc is $(1 - v^2/2E)^{N - 2}$ instead of the exponential, a difference of relative order $1/N$ that the sample here cannot resolve.
 
