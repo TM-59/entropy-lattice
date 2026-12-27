@@ -11,6 +11,7 @@ Why the program is correct, from the repository alone: every law, theorem and nu
 1. [The Ising model with Metropolis sampling](01-ising.md) — energy and the Boltzmann distribution, the Metropolis rule, Onsager's $T_c$ and energy, Yang's magnetisation, the specific-heat peak
 2. [The hard-disc gas and the Maxwell–Boltzmann distribution](02-maxwell-boltzmann.md) — motion from collision to collision, the relaxed speeds, the pressure of a dilute gas
 3. [The Carnot cycle](03-carnot.md) — the efficiency of a reversible engine, an engine at a finite rate
+4. [The heat equation](04-heat-equation.md) — decay of sine modes, the explicit scheme and its limit
 
 ## How the pieces depend on each other
 
@@ -27,6 +28,7 @@ flowchart TD
     S06 --> S08["S08 pressure of a dilute gas"]
     S07 --> S08
     S09["S09 Carnot efficiency"] --> S10["S10 engine at a finite rate"]
+    S11["S11 decay of sine modes"] --> S12["S12 explicit scheme: factor, order, stability"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -43,6 +45,8 @@ flowchart TD
 | S08 | A dilute gas of discs has the pressure $pA = NT(1 + 2\eta)$ | [2](02-maxwell-boltzmann.md) | `figures/discs-pressure.svg` | `src/discs.c#discs_compressibility`, `src/discs.c#discs_reset_counters` | `tests/test_discs.c#test_discs_relax_to_maxwell_boltzmann` |
 | S09 | A reversible engine between $T_h$ and $T_c$ has the efficiency $1 - T_c/T_h$ | [3](03-carnot.md) | `figures/carnot-cycle.svg` | `src/carnot.c#carnot_efficiency`, `src/carnot.c#carnot_run` | `tests/test_carnot.c#test_carnot_efficiency_of_the_slow_engine` |
 | S10 | At the finite rate $x$ the efficiency is $1 - (T_c/T_h)(1 + x)/(1 - x)$, which tends to Carnot's as $x \to 0$ | [3](03-carnot.md) | `figures/carnot-rate.svg` | `src/carnot.c#carnot_lagged_efficiency`, `src/carnot.c#carnot_run` | `tests/test_carnot.c#test_carnot_efficiency_at_a_finite_rate`, `tests/test_carnot.c#test_carnot_is_the_limit_of_slow_engines` |
+| S11 | A sine mode of the heat equation decays as $e^{-\alpha k^2 t}$, and modes add | [4](04-heat-equation.md) | `figures/heat-decay.svg`, `figures/heat-profiles.svg` | `src/heat.c#heat_decay`, `src/heat.c#heat_add_mode`, `src/heat.c#heat_step`, `src/heat.c#heat_mode_amplitude` | `tests/test_heat.c#test_heat_sine_modes_decay`, `tests/test_heat.c#test_heat_modes_add_up` |
+| S12 | An explicit step multiplies mode $m$ by $1 - 4r\sin^2(m\pi/2n)$; the order is 2 and the limit $r \le 1/2$ | [4](04-heat-equation.md) | `figures/heat-convergence.svg`, `figures/heat-stability.svg` | `src/heat.c#heat_step_factor`, `src/heat.c#heat_step`, `src/heat.c#heat_stable_step` | `tests/test_heat.c#test_heat_step_factor`, `tests/test_heat.c#test_heat_error_falls_as_dx_squared`, `tests/test_heat.c#test_heat_stability_limit` |
 
 ## Checks and tolerances
 
@@ -80,6 +84,18 @@ $nR = 1$, 1000 Runge–Kutta steps per stroke for the slow engine and 4000 at a 
 | `test_carnot_efficiency_at_a_finite_rate` | $x = 0.01, 0.05, 0.1, 0.2$: efficiency against $\eta(x)$; order; sign of $Q_h/T_h + Q_c/T_c$ | $1 \times 10^{-8}$ (relative); strictly falling; negative | the cycles are repeated until they close within $10^{-10}$ |
 | `test_carnot_is_the_limit_of_slow_engines` | $x = 0.001$: (Carnot's efficiency − simulated)/$x$ against $2T_c/T_h$ | 0.2 % | the next term of $\eta(x)$ is $x$ = 0.1 % of the first |
 
+### Heat equation
+
+A rod of 0.5 m with $\alpha = 1.17 \times 10^{-4}$ m²/s.
+
+| Test | What is compared | Tolerance | Why this tolerance |
+|---|---|---|---|
+| `test_heat_sine_modes_decay` | 100 intervals, $r = 1/4$: amplitudes of modes 1–3 after $1/\alpha k_m^2$ against $e^{-\alpha k_m^2 t}$ | $1 \times 10^{-3}$ (relative) | S12 predicts an error of $k_m^2\Delta x^2/24$, at most $3.7 \times 10^{-4}$ |
+| `test_heat_modes_add_up` | the whole profile of $40\sin k_1x - 15\sin k_3x$ after 1000 steps | 0.04 | one thousandth of the largest amplitude, by the same estimate |
+| `test_heat_step_factor` | 20 intervals, $r = 0.4$: modes 1, 7, 19 after 10 steps against $g_m^{10}$ | $1 \times 10^{-10}$ (relative) | exact up to rounding, which grows by the ratio of the largest $g$ to $g_m$ |
+| `test_heat_error_falls_as_dx_squared` | order from 20 and 40 intervals at the same time and $r = 1/4$ | 2 % of 2 | the next term of the error is of the relative size $k^2\Delta x^2 = 2.5$ % on the coarse grid |
+| `test_heat_stability_limit` | mode 19 of 20 after 1000 steps | below 1 at $r = 0.499$; above $10^3$ at $r = 0.51$ | $\lvert g_{19} \rvert^{1000}$ is $7 \times 10^{-8}$ and $6 \times 10^{11}$ |
+
 ## Public functions that state no law
 
 These are plumbing; they appear here so that the check can tell "not a law" from "forgotten".
@@ -89,5 +105,6 @@ These are plumbing; they appear here so that the check can tell "not a law" from
 | `src/ising.c#ising_free` | releases the spin array |
 | `src/ising.c#ising_uniform` | the SplitMix64 random number generator, uniform on $[0, 1)$ |
 | `src/discs.c#discs_free` | releases the arrays of the gas |
+| `src/heat.c#heat_init`, `src/heat.c#heat_free` | allocate a rod at zero, release it |
 | `src/rng.c#rng_uniform` | the SplitMix64 generator for the models after the first, uniform on $[0, 1)$ |
 | `src/svg.c#svg_plot` | writes the line and point charts of this handbook (`make theory-figs`) |
