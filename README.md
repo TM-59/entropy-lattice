@@ -78,13 +78,27 @@ Spheres in water pushed about by thermal noise, stepped with the exact distribut
 | Mobility (s/kg) | $1.19210 \times 10^{8}$ | $1/6\pi\eta a = 1.19217 \times 10^{8}$ | 0.006 % | 0.1 % |
 | $\langle v^2 \rangle$ (m²/s²) | $7.484 \times 10^{-6}$ | $k_BT/m = 7.487 \times 10^{-6}$ | 0.05 % | 2 % |
 
+### Van der Waals gas and the critical point
+
+Isotherms of a gas with attraction $a$ and excluded volume $b$; the critical point is searched on them, and liquid and gas are found by equal areas ([src/vdw.c](src/vdw.c), theory in [docs/theory/06-van-der-waals.md](docs/theory/06-van-der-waals.md)).
+
+![Van der Waals isotherms of carbon dioxide with the critical point](docs/theory/figures/vdw-isotherms.svg)
+
+| Check ($a = 0.3657$ Pa m⁶/mol², $b = 4.284 \times 10^{-5}$ m³/mol) | Measured | Theory | Relative difference | Tolerance |
+|---|---|---|---|---|
+| Critical temperature (K) | 304.205832 | $8a/27Rb$ = 304.205832 | below $10^{-15}$ | $1 \times 10^{-10}$ |
+| Critical pressure (Pa) | 7380100.43 | $a/27b^2$ = 7380100.43 | below $10^{-15}$ | $1 \times 10^{-10}$ |
+| Coexistence pressure at $0.9\,T_c$ over $p_c$ | 0.646998 | 0.6470 (Johnston 2014) | $2.6 \times 10^{-6}$ | $4 \times 10^{-4}$ |
+| Volume of the gas at $0.9\,T_c$ over $V_c$ | 2.34884 | 2.349 (Johnston 2014) | $6.7 \times 10^{-5}$ | $4 \times 10^{-4}$ |
+| $(n_l - n_g)/n_c$ over $(1 - T/T_c)^{1/2}$ at $1 - T/T_c = 10^{-4}$ | 3.99990 | 4 | $2.6 \times 10^{-5}$ | $1 \times 10^{-3}$ |
+
 ## Running
 
 ```sh
 make            # build the tests and the figure generator
-make test       # the models against theory (about 30 s)
+make test       # the models against theory (about 1 min)
 make check      # build, tests and the theory handbook check
-make theory-figs   # regenerate docs/theory/figures and values.md (about 1 min)
+make theory-figs   # regenerate docs/theory/figures and values.md (about 2 min)
 make theory-check  # docs/theory against the code
 ```
 
@@ -92,7 +106,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Thermodynamics and statistical mechanics: van der Waals gas, entropy of mixing and Fick's law.
+Thermodynamics and statistical mechanics: entropy of mixing and Fick's law.
 
 ## License
 

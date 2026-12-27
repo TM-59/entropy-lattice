@@ -221,3 +221,32 @@ Ising: Tc = 2 / ln(1 + sqrt 2) = 2.269185.
 | brownian radius | a = 0.200 um | D = 1.2099 um^2/s (theory 1.2269) |
 | brownian radius | a = 0.300 um | D = 0.8176 um^2/s (theory 0.8179) |
 | brownian radius | a = 0.500 um | D = 0.4904 um^2/s (theory 0.4907) |
+| vdw isotherms | critical point found, a = 0.3657, b = 4.284e-5 | T 304.2058 K, V 128.5200 cm^3/mol, p 73.8010 bar (8a/27Rb 304.2058, 3b 128.5200, a/27b^2 73.8010) |
+| vdw critical | T = 0.94 Tc | largest slope 0.42452 pc / Vc |
+| vdw critical | T = 0.95 Tc | largest slope 0.34476 pc / Vc |
+| vdw critical | T = 0.96 Tc | largest slope 0.26863 pc / Vc |
+| vdw critical | T = 0.97 Tc | largest slope 0.19611 pc / Vc |
+| vdw critical | T = 0.98 Tc | largest slope 0.12717 pc / Vc |
+| vdw critical | T = 0.99 Tc | largest slope 0.06180 pc / Vc |
+| vdw critical | T = 1.00 Tc | largest slope 0.00000 pc / Vc |
+| vdw critical | T = 1.01 Tc | largest slope -0.05819 pc / Vc |
+| vdw critical | T = 1.02 Tc | largest slope -0.11273 pc / Vc |
+| vdw critical | T = 1.03 Tc | largest slope -0.16353 pc / Vc |
+| vdw critical | T = 1.04 Tc | largest slope -0.21042 pc / Vc |
+| vdw critical | T = 1.05 Tc | largest slope -0.25313 pc / Vc |
+| vdw critical | T = 1.06 Tc | largest slope -0.29108 pc / Vc |
+| vdw coexistence | T = 0.80 Tc | p 0.38336 pc, liquid 0.51741 Vc (table 0.5174), gas 4.17246 Vc (table 4.172) |
+| vdw coexistence | T = 0.90 Tc | p 0.64700 pc, liquid 0.60340 Vc (table 0.6034), gas 2.34884 Vc (table 2.349) |
+| vdw coexistence | T = 0.95 Tc | p 0.81188 pc, liquid 0.68412 Vc (table 0.6841), gas 1.72707 Vc (table 1.727) |
+| vdw coexistence | T = 0.99 Tc | p 0.96048 pc, liquid 0.83091 Vc (table 0.8309), gas 1.24295 Vc (table 1.243) |
+| vdw density gap | 1 - T / Tc = 1.000e-05 | (nl - ng) / nc = 0.012649, over the square root 3.99999 |
+| vdw density gap | 1 - T / Tc = 2.512e-05 | (nl - ng) / nc = 0.020047, over the square root 3.99997 |
+| vdw density gap | 1 - T / Tc = 6.310e-05 | (nl - ng) / nc = 0.031773, over the square root 3.99993 |
+| vdw density gap | 1 - T / Tc = 1.585e-04 | (nl - ng) / nc = 0.050355, over the square root 3.99984 |
+| vdw density gap | 1 - T / Tc = 3.981e-04 | (nl - ng) / nc = 0.079802, over the square root 3.99959 |
+| vdw density gap | 1 - T / Tc = 1.000e-03 | (nl - ng) / nc = 0.126458, over the square root 3.99896 |
+| vdw density gap | 1 - T / Tc = 2.512e-03 | (nl - ng) / nc = 0.200344, over the square root 3.99739 |
+| vdw density gap | 1 - T / Tc = 6.310e-03 | (nl - ng) / nc = 0.317210, over the square root 3.99343 |
+| vdw density gap | 1 - T / Tc = 1.585e-02 | (nl - ng) / nc = 0.501490, over the square root 3.98348 |
+| vdw density gap | 1 - T / Tc = 3.981e-02 | (nl - ng) / nc = 0.789795, over the square root 3.95835 |
+| vdw density gap | 1 - T / Tc = 1.000e-01 | (nl - ng) / nc = 1.231529, over the square root 3.89444 |
